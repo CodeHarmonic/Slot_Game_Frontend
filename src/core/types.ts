@@ -1,0 +1,12 @@
+export enum GameState {
+    IDLE = "IDLE",
+    SPINNING = "SPINNING",
+    RESULT = "RESULT",
+}
+
+export enum GameEvent {
+    SPIN_STARTED = "SPIN_STARTED",
+    RESULT_RECEIVED = "RESULT_RECEIVED",
+    RETURN_TO_IDLE = "RETURN_TO_IDLE",
+    STATE_CHANGED = "STATE_CHANGED",
+}

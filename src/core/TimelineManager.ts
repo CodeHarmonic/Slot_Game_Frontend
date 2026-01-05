@@ -1,0 +1,50 @@
+export interface Timeline {
+    start(): void;
+    stop?(): void;
+    isComplete(): boolean;
+}
+
+export class TimelineManager {
+    private activeTimeline: Timeline | null = null;
+
+
+    /***
+     * Start a new timeline.
+     * Automatically stops the previous one if needed.
+     */
+
+    play(timeline: Timeline) {
+        this.stopCurrent();
+        this.activeTimeline = timeline;
+        timeline.start();
+    }
+
+    /**
+     * Called every frame ( or manually after animation)
+     * 
+     */
+    update() {
+        if (!this.activeTimeline) return;
+
+        if (this.activeTimeline.isComplete()){
+            this.activeTimeline= null;
+        }
+    }
+
+    /**
+     * Force stop the current timeline
+     */
+    stopCurrent(){
+        if(this.activeTimeline && this.activeTimeline.stop){
+            this.activeTimeline.stop();
+        }
+        this.activeTimeline = null;
+    }
+
+    /**
+     * Utility check
+     */
+    isBusy(): boolean{
+        return this.activeTimeline !== null;
+    }
+}

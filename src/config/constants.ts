@@ -1,0 +1,1 @@
+export const CANVAS_OBJECT_ANCHOR_X_Y = 0.5;
