@@ -1,7 +1,7 @@
 import { GameStateMachine } from "../core/GameStateMachine";
 import { GameStateModel } from "../model/GameStateModel";
 import { EventBus } from "../core/EventBus";
-import { GameEvent, GameState } from "../core/types";
+import { GameEvent } from "../core/types";
 import { SocketService } from "../services/SocketService";
 import { TimelineManager } from "../core/TimelineManager";
 
@@ -58,15 +58,14 @@ export class GameController {
             return;
         }
 
-        // 2 Update model ( data)
+        // 2 Update model (data) - state will be set via STATE_CHANGED event
         this.model.deductBet();
-        this.model.setState(GameState.SPINNING);
 
         // 3 Request spin from backend via WebSocket
         console.log(`[CONTROLLER] GameController.spin() - Requesting spin from backend via socket`);
         this.socketService.requestSpin(this.model.bet);
 
-        // 4 Drive flow
+        // 4 Drive flow - this triggers STATE_CHANGED which updates model
         console.log(`[CONTROLLER] GameController.spin() - Triggering state machine transition`);
         this.state.spin();
     }
@@ -87,11 +86,10 @@ export class GameController {
     }
 
     reset(){
-         // 1. Reset model round data
+        // 1. Reset model round data
         this.model.resetRound();
-        this.model.setState(GameState.IDLE);
 
-        // 2. Drive flow
+        // 2. Drive flow - this triggers STATE_CHANGED which updates model state
         this.state.reset();
     }
 

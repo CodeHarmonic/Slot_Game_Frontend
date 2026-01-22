@@ -42,8 +42,8 @@ export class GameStateMachine {
         console.log(`[STATE] GameStateMachine.applyResult() - Transitioning from ${this.state} to ${GameState.RESULT}`);
         this.transition(GameState.RESULT);
         console.log(`[STATE] GameStateMachine.applyResult() - State transition complete, now in ${this.state}`);
-        console.log(`[STATE] GameStateMachine.applyResult() - Emitting ${GameEvent.RESULT_RECEIVED} event`);
-        this.bus.emit(GameEvent.RESULT_RECEIVED);
+        // Note: RESULT_RECEIVED is emitted by SocketService, not here
+        // State machine only handles state transitions
     }
     
     reset(){
