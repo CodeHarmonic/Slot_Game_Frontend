@@ -14,6 +14,7 @@ export class TimelineManager {
      */
 
     play(timeline: Timeline) {
+        console.log(`[TIMELINE] TimelineManager.play() - Starting new timeline`);
         this.stopCurrent();
         this.activeTimeline = timeline;
         timeline.start();

@@ -4,7 +4,7 @@ export class SpinButton extends Container {
     constructor(onClick : () => void){
         super();
         const bg = new Graphics()
-            .beginFill(0xff9900)
+            .beginFill(0xff3300)
             .drawRoundedRect(0,0,140,50,12)
             .endFill();
         
@@ -21,6 +21,9 @@ export class SpinButton extends Container {
 
         this.eventMode = "static";
         this.cursor = "pointer";
-        this.on("pointertap", onClick);
+        this.on("pointertap", () => {
+            console.log("[VIEW] SpinButton - User clicked spin button");
+            onClick();
+        });
     }
 }

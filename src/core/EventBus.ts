@@ -13,6 +13,7 @@ export class EventBus{
 
     emit(event:GameEvent, payload?: any){
         const list = this.listeners.get(event) || [];
+        console.log(`[EVENT] EventBus.emit() - Emitting ${event} to ${list.length} listener(s)`);
         list.forEach(l => l(payload));
     }
 }

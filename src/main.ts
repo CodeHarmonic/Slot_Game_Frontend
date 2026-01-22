@@ -1,12 +1,19 @@
-import { Application, Assets, Sprite } from "pixi.js";
-import { GameStateMachine } from "./core/GameStateMachine";
+import { Application } from "pixi.js";
+
 import { EventBus } from "./core/EventBus";
+import { GameStateMachine } from "./core/GameStateMachine";
 import { TimelineManager } from "./core/TimelineManager";
+import { GameEvent } from "./core/types";
+
 import { GameController } from "./controller/GameController";
-import { SpinButton } from "./view/ui/SpinButton";
-import { SpinTimeline } from "./core/timelines/SpinTimeline";
-import { GameEvent, GameState } from "./core/types";
 import { GameStateModel } from "./model/GameStateModel";
+
+import { PlayerModel } from "./model/PlayerModel";
+import { SpinResultModel } from "./model/SpinResultModel";
+
+import { Scene } from "./view/Scene";
+import { SpinTimeline } from "./core/timelines/SpinTimeline";
+import { SocketService } from "./services/SocketService";
 
 (async () => {
   // The application will create a renderer using WebGL, if possible,
@@ -18,57 +25,59 @@ import { GameStateModel } from "./model/GameStateModel";
   // can then insert into the DOM
   document.getElementById("pixi-container")!.appendChild(app.renderer.view as HTMLCanvasElement);
 
-  /**
-   * Core Systems
-   */
+// --------------------
+  // CORE SYSTEMS
+  // --------------------
   const eventBus = new EventBus();
   const stateMachine = new GameStateMachine(eventBus);
   const timelineManager = new TimelineManager();
   const gameStateModel = new GameStateModel();
 
+  // --------------------
+  // SERVICES
+  // --------------------
+  const socketService = new SocketService(eventBus, "http://localhost:3001");
 
-  /**
-   * Controller
-   */
+  // Connect to backend server
+  console.log("[MAIN] Connecting to backend server...");
+  socketService.connect();
+
+  // --------------------
+  // CONTROLLER
+  // --------------------
   const gameController = new GameController(
     stateMachine,
     eventBus,
-    gameStateModel
+    gameStateModel,
+    socketService,
+    timelineManager
   );
 
-  /**
-   * View / UI
-   */
-
-  const spinButton = new SpinButton(() =>{
-    if(stateMachine.getState() === GameState.IDLE){
-      console.log(`at view got the click event at state ${GameState.IDLE}`);
-      console.log(`from here going to controller at state ${GameState.IDLE}, using the spin method provided by game controller`);
-      gameController.spin();
-      } else if( stateMachine.getState() === GameState.SPINNING){
-      gameController.applyResult();
-    } else {
-      gameController.reset();
-    }
-  });
-  spinButton.position.set(330, 500);
-  app.stage.addChild(spinButton);
-
-
-  /**
-   * Event -> Timeline Binding
-   */
-  eventBus.on(GameEvent.SPIN_STARTED, ()=>{
-    timelineManager.play(new SpinTimeline)
+  // --------------------
+  // SCENE (VIEW ROOT)
+  // --------------------
+  const scene = new Scene(() => {
+    console.log("[MAIN] Scene callback - Forwarding spin click to GameController");
+    gameController.spin();
   });
 
-  eventBus.on(GameEvent.RESULT_RECEIVED, ()=>{
-    timelineManager.stopCurrent();
+  app.stage.addChild(scene);
+
+  // --------------------
+  // UPDATE LOOP (Reel animation)
+  // --------------------
+  app.ticker.add(() => {
+    scene.update?.(); // if you expose update()
   });
 
-  eventBus.on(GameEvent.RETURN_TO_IDLE, ()=>{
-    console.log("ready for next spin!!");
-  })
+  // --------------------
+  // EVENT → TIMELINE
+  // --------------------
+  eventBus.on(GameEvent.SPIN_STARTED, () => {
+    console.log("[MAIN] Event listener - Received SPIN_STARTED event, creating and playing SpinTimeline");
+    timelineManager.play(new SpinTimeline(scene));
+  });
+
 
 
 })();
