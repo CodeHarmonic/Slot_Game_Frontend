@@ -1,0 +1,368 @@
+{
+"skeleton": { "hash": "RoqcqQvFqtM", "spine": "4.2.43", "images": "./Images/", "audio": "./audio" },
+"bones": [
+	{ "name": "root" },
+	{ "name": "Play Now", "parent": "root", "y": 63.11, "color": "000000ff" },
+	{ "name": "Auto_spin", "parent": "root", "y": 558.6, "scaleX": 1.9555, "scaleY": 1.9555, "color": "000000ff" },
+	{ "name": "round_glow", "parent": "Auto_spin", "color": "3fff00ff", "icon": "rotate" },
+	{ "name": "buy_bonus", "parent": "Play Now", "x": 0.43, "y": -42.4, "color": "ffcf0bff", "icon": "bowtie" },
+	{ "name": "pendant_shine", "parent": "buy_bonus", "rotation": 17.18, "x": -111.26, "y": -23.58 }
+],
+"slots": [
+	{ "name": "Button_glow", "bone": "Play Now" },
+	{ "name": "Play Now", "bone": "Play Now" },
+	{ "name": "Auto_spin2", "bone": "Auto_spin" },
+	{ "name": "round_glow", "bone": "round_glow", "blend": "additive" },
+	{ "name": "shine", "bone": "Play Now", "blend": "additive" },
+	{ "name": "shine2", "bone": "Auto_spin", "blend": "additive" },
+	{ "name": "chest_mid_down", "bone": "Play Now" },
+	{ "name": "buy_bonus", "bone": "buy_bonus" },
+	{ "name": "buy_bonus_clip", "bone": "buy_bonus", "attachment": "buy_bonus_clip" },
+	{ "name": "pendant_shine", "bone": "pendant_shine", "attachment": "pendant_shine", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Auto_spin2": {
+				"Auto Spin2": { "width": 336, "height": 336 }
+			},
+			"Button_glow": {
+				"Button_glow": { "width": 1084, "height": 402 }
+			},
+			"buy_bonus": {
+				"buy_bonus": { "width": 121, "height": 86 }
+			},
+			"buy_bonus_clip": {
+				"buy_bonus_clip": {
+					"type": "clipping",
+					"end": "pendant_shine",
+					"vertexCount": 45,
+					"vertices": [ -56.5, -6.22, -50.19, -3.91, -48.56, 27.06, -26.73, 30.6, -20.22, 27.96, -17.67, 32.62, -6.15, 33.87, -3.58, 31.61, -3.4, 13.8, -1.38, 13.86, -1.38, 33.81, 3.01, 35.71, 23.85, 38.04, 28.44, 33.07, 33.54, 40, 45.03, 41.03, 47.83, 37.85, 37.69, 20.07, 37.69, 8.11, 47.13, 10.16, 54, 7.03, 56.92, 0.08, 55.37, -3, 57.45, -8.81, 55.87, -16.39, 51.3, -21.92, 42.43, -24.49, 34.85, -20.25, 30.33, -25.04, 22.62, -26.84, 14.5, -24.51, 12.05, -27.32, 3.85, -28.54, 0.89, -26.8, -0.44, -28.83, -9.45, -30.04, -12.17, -27.62, -16.65, -31.2, -22.71, -33.34, -28.48, -32.27, -32.75, -29.31, -35.02, -32.28, -38.44, -34.12, -54.31, -36.85, -56.36, -34.71 ],
+					"color": "ce3a3aff"
+				}
+			},
+			"chest_mid_down": {
+				"chest_mid_down": { "x": -1.2, "y": -6, "width": 200, "height": 201 }
+			},
+			"pendant_shine": {
+				"pendant_shine": { "width": 98, "height": 293 }
+			},
+			"Play Now": {
+				"Play Now": { "width": 960, "height": 276 }
+			},
+			"round_glow": {
+				"AutoSpin_glow": {
+					"color": "fbeeccff",
+					"x": 37.33,
+					"y": 8.44,
+					"scaleX": 4,
+					"scaleY": 4,
+					"width": 81,
+					"height": 93
+				}
+			},
+			"shine": {
+				"shine": {
+					"type": "mesh",
+					"uvs": [ 1, 1, 0, 1, 0, 0, 1, 0 ],
+					"triangles": [ 1, 2, 3, 1, 3, 0 ],
+					"vertices": [ 316.61, 384.83, 35.43, 384.83, 35.43, 642.59, 316.61, 642.59 ],
+					"hull": 4,
+					"edges": [ 0, 2, 2, 4, 4, 6, 0, 6 ],
+					"width": 60,
+					"height": 55
+				}
+			},
+			"shine2": {
+				"shine": {
+					"type": "mesh",
+					"uvs": [ 1, 1, 0, 1, 0, 0, 1, 0 ],
+					"triangles": [ 1, 2, 3, 1, 3, 0 ],
+					"vertices": [ 161.91, 70.8, 18.12, 70.8, 18.12, 202.61, 161.91, 202.61 ],
+					"hull": 4,
+					"edges": [ 0, 2, 2, 4, 4, 6, 0, 6 ],
+					"width": 60,
+					"height": 55
+				}
+			}
+		}
+	}
+],
+"animations": {
+	"auto_Spin": {
+		"slots": {
+			"Auto_spin2": {
+				"attachment": [
+					{ "name": "Auto Spin2" }
+				]
+			},
+			"round_glow": {
+				"rgba": [
+					{ "color": "fff5a500" },
+					{ "time": 0.6667, "color": "f4e281ff", "curve": "stepped" },
+					{ "time": 2, "color": "f4e281ff" },
+					{ "time": 2.7, "color": "fff5a500" }
+				],
+				"attachment": [
+					{ "name": "AutoSpin_glow" }
+				]
+			},
+			"shine2": {
+				"rgba": [
+					{ "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.2667, "color": "ffffff00" },
+					{ "time": 1.4333, "color": "ffffffff" },
+					{ "time": 1.6, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 1.9333, "color": "ffffff00" },
+					{ "time": 2.1, "color": "ffffffff" },
+					{ "time": 2.2667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 1.2667, "name": "shine" }
+				]
+			}
+		},
+		"bones": {
+			"Auto_spin": {
+				"translate": [
+					{ "y": -558.6 }
+				],
+				"scale": [
+					{ "x": 0.217, "y": 0.217 }
+				]
+			},
+			"round_glow": {
+				"rotate": [
+					{},
+					{ "time": 1.3333, "value": 720, "curve": "stepped" },
+					{ "time": 1.3667 },
+					{ "time": 2.7, "value": 720 }
+				]
+			}
+		},
+		"attachments": {
+			"default": {
+				"shine2": {
+					"shine": {
+						"deform": [
+							{
+								"time": 1.2667,
+								"vertices": [ -20.61023, 20.41681, 34.00306, 20.41681, 34.00306, -29.64529, -20.61023, -29.64529 ]
+							},
+							{
+								"time": 1.4333,
+								"vertices": [ 6.69642, -4.6142, 6.69642, -4.6142, 6.69642, -4.6142, 6.69642, -4.6142 ]
+							},
+							{
+								"time": 1.6,
+								"vertices": [ -20.61023, 20.41681, 34.00306, 20.41681, 34.00306, -29.64529, -20.61023, -29.64529 ],
+								"curve": "stepped"
+							},
+							{
+								"time": 1.9333,
+								"vertices": [ -20.61023, 20.41681, 34.00306, 20.41681, 34.00306, -29.64529, -20.61023, -29.64529 ]
+							},
+							{
+								"time": 2.1,
+								"vertices": [ 6.69642, -4.6142, 6.69642, -4.6142, 6.69642, -4.6142, 6.69642, -4.6142 ]
+							},
+							{
+								"time": 2.2667,
+								"vertices": [ -20.61023, 20.41681, 34.00306, 20.41681, 34.00306, -29.64529, -20.61023, -29.64529 ]
+							}
+						]
+					}
+				}
+			}
+		}
+	},
+	"buy_bonus": {
+		"slots": {
+			"buy_bonus": {
+				"attachment": [
+					{ "name": "buy_bonus" }
+				]
+			},
+			"chest_mid_down": {
+				"attachment": [
+					{ "name": "chest_mid_down" }
+				]
+			},
+			"pendant_shine": {
+				"rgba": [
+					{ "time": 0.5, "color": "ffffffb0" }
+				]
+			}
+		},
+		"bones": {
+			"Play Now": {
+				"rotate": [
+					{
+						"curve": [ 0.033, 0, 0.067, 2.12 ]
+					},
+					{
+						"time": 0.1,
+						"value": 2.12,
+						"curve": [ 0.144, 2.12, 0.189, -1.36 ]
+					},
+					{
+						"time": 0.2333,
+						"value": -1.36,
+						"curve": [ 0.267, -1.36, 0.3, 3.02 ]
+					},
+					{
+						"time": 0.3333,
+						"value": 3.02,
+						"curve": [ 0.356, 3.02, 0.378, -3.29 ]
+					},
+					{
+						"time": 0.4,
+						"value": -3.29,
+						"curve": [ 0.422, -3.29, 0.444, 3.85 ]
+					},
+					{
+						"time": 0.4667,
+						"value": 3.85,
+						"curve": [ 0.489, 3.85, 0.511, -4.76 ]
+					},
+					{
+						"time": 0.5333,
+						"value": -4.76,
+						"curve": [ 0.556, -4.76, 0.578, 4.99 ]
+					},
+					{
+						"time": 0.6,
+						"value": 4.99,
+						"curve": [ 0.622, 4.99, 0.644, -5.89 ]
+					},
+					{
+						"time": 0.6667,
+						"value": -5.89,
+						"curve": [ 0.689, -5.89, 0.711, 3.85 ]
+					},
+					{
+						"time": 0.7333,
+						"value": 3.85,
+						"curve": [ 0.767, 3.85, 0.8, -4.76 ]
+					},
+					{
+						"time": 0.8333,
+						"value": -4.76,
+						"curve": [ 0.867, -4.76, 0.9, 2.76 ]
+					},
+					{
+						"time": 0.9333,
+						"value": 2.76,
+						"curve": [ 0.978, 2.76, 1.022, -2.84 ]
+					},
+					{
+						"time": 1.0667,
+						"value": -2.84,
+						"curve": [ 1.111, -2.84, 1.156, 1.12 ]
+					},
+					{
+						"time": 1.2,
+						"value": 1.12,
+						"curve": [ 1.244, 1.12, 1.289, 0 ]
+					},
+					{ "time": 1.3333 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.078, 1, 0.156, 1, 0.078, 0.987, 0.156, 0.964 ]
+					},
+					{
+						"time": 0.2333,
+						"y": 0.964,
+						"curve": [ 0.378, 1, 0.522, 1, 0.378, 0.964, 0.522, 1.111 ]
+					},
+					{
+						"time": 0.6667,
+						"y": 1.111,
+						"curve": [ 0.889, 1, 1.111, 1, 0.889, 1.111, 1.111, 1.036 ]
+					},
+					{ "time": 1.3333 }
+				]
+			},
+			"buy_bonus": {
+				"scale": [
+					{
+						"curve": [ 0.056, 1, 0.111, 1.109, 0.056, 1, 0.111, 1.109 ]
+					},
+					{
+						"time": 0.1667,
+						"x": 1.109,
+						"y": 1.109,
+						"curve": [ 0.222, 1.109, 0.278, 1, 0.222, 1.109, 0.278, 1 ]
+					},
+					{
+						"time": 0.3333,
+						"curve": [ 0.389, 1, 0.444, 1.109, 0.389, 1, 0.444, 1.109 ]
+					},
+					{
+						"time": 0.5,
+						"x": 1.109,
+						"y": 1.109,
+						"curve": [ 0.556, 1.109, 0.611, 1, 0.556, 1.109, 0.611, 1 ]
+					},
+					{ "time": 0.6667 }
+				]
+			},
+			"pendant_shine": {
+				"translate": [
+					{ "time": 0.5 },
+					{ "time": 1, "x": 269.21, "y": 83.21 }
+				]
+			}
+		}
+	},
+	"play_now": {
+		"slots": {
+			"Button_glow": {
+				"rgba": [
+					{
+						"color": "ffffffff",
+						"curve": [ 0.178, 1, 0.356, 1, 0.178, 1, 0.356, 1, 0.178, 1, 0.356, 1, 0.178, 1, 0.356, 0 ]
+					},
+					{
+						"time": 0.5333,
+						"color": "ffffff00",
+						"curve": [ 0.711, 1, 0.889, 1, 0.711, 1, 0.889, 1, 0.711, 1, 0.889, 1, 0.711, 0, 0.889, 1 ]
+					},
+					{ "time": 1.0667, "color": "ffffffff" }
+				],
+				"attachment": [
+					{ "name": "Button_glow" }
+				]
+			},
+			"Play Now": {
+				"attachment": [
+					{ "name": "Play Now" }
+				]
+			}
+		},
+		"bones": {
+			"Play Now": {
+				"translate": [
+					{ "y": -63.11 }
+				],
+				"scale": [
+					{
+						"x": 0.263,
+						"y": 0.263,
+						"curve": [ 0.379, 0.263, 0.316, 0.217, 0.379, 0.263, 0.316, 0.217 ]
+					},
+					{
+						"time": 0.5333,
+						"x": 0.217,
+						"y": 0.217,
+						"curve": [ 0.754, 0.217, 0.764, 0.264, 0.754, 0.217, 0.764, 0.264 ]
+					},
+					{ "time": 1.0667, "x": 0.263, "y": 0.263 }
+				]
+			}
+		}
+	}
+}
+}

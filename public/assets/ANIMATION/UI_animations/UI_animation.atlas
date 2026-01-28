@@ -1,0 +1,20 @@
+UI_animation.webp
+size:1086,1086
+filter:Linear,Linear
+Auto Spin2
+bounds:1,67,336,336
+AutoSpin_glow
+bounds:339,107,81,93
+Button_glow
+bounds:1,683,1084,402
+Play Now
+bounds:1,405,960,276
+buy_bonus
+bounds:963,595,121,86
+chest_mid_down
+bounds:339,202,200,201
+pendant_shine
+bounds:541,305,98,293
+rotate:90
+shine
+bounds:1,10,60,55

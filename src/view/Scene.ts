@@ -1,23 +1,29 @@
 import { Container } from "pixi.js";
 import { ReelView } from "./reels/ReelView";
 import { SpinButton } from "./ui/SpinButton";
+import type { AssetLoader } from "../assets/AssetLoader";
 
 export class Scene extends Container {
   private reel: ReelView;
   private spinButton: SpinButton;
 
-  constructor(onSpinClick: () => void) {
+  constructor(onSpinClick: () => void, assetLoader: AssetLoader) {
     super();
+    console.log("[VIEW] Scene - Creating scene with AssetLoader");
 
     // --- Reel ---
-    this.reel = new ReelView();
+    console.log("[VIEW] Scene - Creating ReelView with AssetLoader");
+    this.reel = new ReelView(assetLoader);
     this.reel.position.set(200, 150);
     this.addChild(this.reel);
 
     // --- Spin Button ---
-    this.spinButton = new SpinButton(onSpinClick);
+    console.log("[VIEW] Scene - Creating SpinButton with AssetLoader");
+    this.spinButton = new SpinButton(onSpinClick, assetLoader);
     this.spinButton.position.set(330, 500);
     this.addChild(this.spinButton);
+
+    console.log("[VIEW] Scene - Scene creation complete");
   }
 
   // ---- Visual APIs (called by timelines / controller) ----
@@ -36,8 +42,7 @@ export class Scene extends Container {
     this.reel.showWin();
   }
 
-
-  update(){
+  update() {
     this.reel.update();
   }
 }

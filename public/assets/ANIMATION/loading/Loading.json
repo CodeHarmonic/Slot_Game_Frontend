@@ -1,0 +1,2955 @@
+{
+"skeleton": {
+	"hash": "4mKdok+26Og",
+	"spine": "4.2.43",
+	"x": -256,
+	"y": 31.12,
+	"width": 512,
+	"height": 321.2,
+	"images": "./Images/",
+	"audio": "./audio"
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "main", "parent": "root", "rotation": 90, "y": 26.88, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_big", "parent": "main", "x": 129.74, "y": 42.79, "color": "002fffff" },
+	{ "name": "banner_ad_super_win", "parent": "main", "x": 253.94, "y": 40.77, "color": "002fffff" },
+	{ "name": "banner_ad_15x", "parent": "main", "x": 165.47, "y": -138.57, "color": "000000ff", "icon": "diamond" },
+	{
+		"name": "banner_ad_asset_sparkle",
+		"parent": "main",
+		"x": 290.06,
+		"y": -81.44,
+		"scaleX": 0.489,
+		"scaleY": 0.489,
+		"color": "ff0000ff"
+	},
+	{
+		"name": "partical",
+		"parent": "main",
+		"x": 163.21,
+		"y": 45,
+		"scaleX": 0.8,
+		"scaleY": 0.8,
+		"color": "ff0000ff"
+	},
+	{ "name": "banner_ad_soft_glow2", "parent": "partical", "length": 111.94, "x": -18.84, "color": "afafafff" },
+	{
+		"name": "banner_ad_soft_glow",
+		"parent": "banner_ad_soft_glow2",
+		"x": 3.18,
+		"y": 13.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{ "name": "banner_ad_15x_T_coin_3", "parent": "main", "x": 129.2, "color": "000000ff" },
+	{ "name": "banner_ad_15x_T_coin_2", "parent": "banner_ad_15x_T_coin_3", "length": 100, "color": "929292ff" },
+	{ "name": "banner_ad_15x_T_coin_1", "parent": "banner_ad_15x_T_coin_2", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "gold_g", "parent": "root", "x": -43.21, "y": 188.95, "color": "000000ff", "icon": "arrows" },
+	{ "name": "gold_g2", "parent": "gold_g", "color": "ff0000ff", "icon": "arrows" },
+	{
+		"name": "banner_ad_asset_sparkle2",
+		"parent": "main",
+		"x": 281.12,
+		"y": 132.28,
+		"scaleX": 0.489,
+		"scaleY": 0.489,
+		"color": "ff0000ff"
+	},
+	{
+		"name": "banner_ad_asset_sparkle3",
+		"parent": "main",
+		"x": 27,
+		"y": -100.71,
+		"scaleX": 0.489,
+		"scaleY": 0.489,
+		"color": "ff0000ff"
+	},
+	{
+		"name": "banner_ad_asset_sparkle4",
+		"parent": "main",
+		"x": 35.9,
+		"y": 133.58,
+		"scaleX": 0.4484,
+		"scaleY": 0.4484,
+		"color": "ff0000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow3",
+		"parent": "banner_ad_soft_glow2",
+		"x": 10.79,
+		"y": -13.57,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow4",
+		"parent": "banner_ad_soft_glow2",
+		"x": 28.93,
+		"y": 4.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{ "name": "banner_ad_soft_glow5", "parent": "partical", "length": 111.94, "rotation": -90, "y": 18.84, "color": "afafafff" },
+	{
+		"name": "banner_ad_soft_glow6",
+		"parent": "banner_ad_soft_glow5",
+		"x": 3.18,
+		"y": 13.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow7",
+		"parent": "banner_ad_soft_glow5",
+		"x": 10.79,
+		"y": -13.57,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow8",
+		"parent": "banner_ad_soft_glow5",
+		"x": 28.93,
+		"y": 4.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{ "name": "banner_ad_soft_glow9", "parent": "partical", "length": 111.94, "rotation": -180, "x": 18.84, "color": "afafafff" },
+	{
+		"name": "banner_ad_soft_glow10",
+		"parent": "banner_ad_soft_glow9",
+		"x": 3.18,
+		"y": 13.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow11",
+		"parent": "banner_ad_soft_glow9",
+		"x": 10.79,
+		"y": -13.57,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow12",
+		"parent": "banner_ad_soft_glow9",
+		"x": 28.93,
+		"y": 4.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{ "name": "banner_ad_soft_glow13", "parent": "partical", "length": 111.94, "rotation": -270, "y": -18.84, "color": "afafafff" },
+	{
+		"name": "banner_ad_soft_glow14",
+		"parent": "banner_ad_soft_glow13",
+		"x": 3.18,
+		"y": 13.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow15",
+		"parent": "banner_ad_soft_glow13",
+		"x": 10.79,
+		"y": -13.57,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow16",
+		"parent": "banner_ad_soft_glow13",
+		"x": 28.93,
+		"y": 4.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "partical2",
+		"parent": "main",
+		"rotation": 45,
+		"x": 163.21,
+		"y": 45,
+		"scaleX": 0.8,
+		"scaleY": 0.8,
+		"color": "ff0000ff"
+	},
+	{ "name": "banner_ad_soft_glow17", "parent": "partical2", "length": 111.94, "x": -18.84, "color": "afafafff" },
+	{
+		"name": "banner_ad_soft_glow18",
+		"parent": "banner_ad_soft_glow17",
+		"x": 3.18,
+		"y": 13.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow19",
+		"parent": "banner_ad_soft_glow17",
+		"x": 10.79,
+		"y": -13.57,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow20",
+		"parent": "banner_ad_soft_glow17",
+		"x": 28.93,
+		"y": 4.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{ "name": "banner_ad_soft_glow21", "parent": "partical2", "length": 111.94, "rotation": -90, "y": 18.84, "color": "afafafff" },
+	{
+		"name": "banner_ad_soft_glow22",
+		"parent": "banner_ad_soft_glow21",
+		"x": 3.18,
+		"y": 13.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow23",
+		"parent": "banner_ad_soft_glow21",
+		"x": 10.79,
+		"y": -13.57,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow24",
+		"parent": "banner_ad_soft_glow21",
+		"x": 28.93,
+		"y": 4.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{ "name": "banner_ad_soft_glow25", "parent": "partical2", "length": 111.94, "rotation": -180, "x": 18.84, "color": "afafafff" },
+	{
+		"name": "banner_ad_soft_glow26",
+		"parent": "banner_ad_soft_glow25",
+		"x": 3.18,
+		"y": 13.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow27",
+		"parent": "banner_ad_soft_glow25",
+		"x": 10.79,
+		"y": -13.57,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow28",
+		"parent": "banner_ad_soft_glow25",
+		"x": 28.93,
+		"y": 4.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{ "name": "banner_ad_soft_glow29", "parent": "partical2", "length": 111.94, "rotation": -270, "y": -18.84, "color": "afafafff" },
+	{
+		"name": "banner_ad_soft_glow30",
+		"parent": "banner_ad_soft_glow29",
+		"x": 3.18,
+		"y": 13.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow31",
+		"parent": "banner_ad_soft_glow29",
+		"x": 10.79,
+		"y": -13.57,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{
+		"name": "banner_ad_soft_glow32",
+		"parent": "banner_ad_soft_glow29",
+		"x": 28.93,
+		"y": 4.26,
+		"scaleX": 0.2,
+		"scaleY": 0.2,
+		"color": "000000ff"
+	},
+	{ "name": "banner_ad_15x_T_coin_4", "parent": "banner_ad_15x_T_coin_2", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_5", "parent": "banner_ad_15x_T_coin_2", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_6", "parent": "banner_ad_15x_T_coin_2", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_7", "parent": "banner_ad_15x_T_coin_2", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_8", "parent": "banner_ad_15x_T_coin_3", "length": 100, "rotation": -180, "color": "929292ff" },
+	{ "name": "banner_ad_15x_T_coin_9", "parent": "banner_ad_15x_T_coin_8", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_10", "parent": "banner_ad_15x_T_coin_8", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_11", "parent": "banner_ad_15x_T_coin_8", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_12", "parent": "banner_ad_15x_T_coin_8", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_13", "parent": "banner_ad_15x_T_coin_8", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_14", "parent": "main", "rotation": 90, "x": 129.2, "color": "000000ff" },
+	{ "name": "banner_ad_15x_T_coin_15", "parent": "banner_ad_15x_T_coin_14", "length": 100, "color": "929292ff" },
+	{ "name": "banner_ad_15x_T_coin_16", "parent": "banner_ad_15x_T_coin_15", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_17", "parent": "banner_ad_15x_T_coin_15", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_18", "parent": "banner_ad_15x_T_coin_15", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_19", "parent": "banner_ad_15x_T_coin_15", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_20", "parent": "banner_ad_15x_T_coin_15", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_21", "parent": "banner_ad_15x_T_coin_14", "length": 100, "rotation": -180, "color": "929292ff" },
+	{ "name": "banner_ad_15x_T_coin_22", "parent": "banner_ad_15x_T_coin_21", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_23", "parent": "banner_ad_15x_T_coin_21", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_24", "parent": "banner_ad_15x_T_coin_21", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_25", "parent": "banner_ad_15x_T_coin_21", "x": 10.49, "color": "ff0000ff" },
+	{ "name": "banner_ad_15x_T_coin_26", "parent": "banner_ad_15x_T_coin_21", "x": 10.49, "color": "ff0000ff" }
+],
+"slots": [
+	{ "name": "banner_ad_reel_window", "bone": "main", "attachment": "banner_ad_reelwindow" },
+	{ "name": "banner_ad_iden", "bone": "main", "color": "ffffff00", "attachment": "banner_ad_iden", "blend": "additive" },
+	{ "name": "banner_ad_15x", "bone": "banner_ad_15x", "color": "ffffff00", "attachment": "banner_ad_15x" },
+	{ "name": "banner_ad_15x_T_coin_1", "bone": "banner_ad_15x_T_coin_1", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_11", "bone": "banner_ad_15x_T_coin_16", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_6", "bone": "banner_ad_15x_T_coin_9", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_16", "bone": "banner_ad_15x_T_coin_22", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_2", "bone": "banner_ad_15x_T_coin_4", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_12", "bone": "banner_ad_15x_T_coin_17", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_7", "bone": "banner_ad_15x_T_coin_10", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_17", "bone": "banner_ad_15x_T_coin_23", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_3", "bone": "banner_ad_15x_T_coin_5", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_13", "bone": "banner_ad_15x_T_coin_18", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_8", "bone": "banner_ad_15x_T_coin_11", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_18", "bone": "banner_ad_15x_T_coin_24", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_4", "bone": "banner_ad_15x_T_coin_6", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_14", "bone": "banner_ad_15x_T_coin_19", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_9", "bone": "banner_ad_15x_T_coin_12", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_19", "bone": "banner_ad_15x_T_coin_25", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_5", "bone": "banner_ad_15x_T_coin_7", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_15", "bone": "banner_ad_15x_T_coin_20", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_10", "bone": "banner_ad_15x_T_coin_13", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_15x_T_coin_20", "bone": "banner_ad_15x_T_coin_26", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_" },
+	{ "name": "banner_ad_asset_sparkle", "bone": "banner_ad_asset_sparkle", "color": "ffffff00", "attachment": "banner_ad_asset_sparkle", "blend": "additive" },
+	{ "name": "banner_ad_asset_sparkle2", "bone": "banner_ad_asset_sparkle2", "color": "ffffff00", "attachment": "banner_ad_asset_sparkle", "blend": "additive" },
+	{ "name": "banner_ad_asset_sparkle3", "bone": "banner_ad_asset_sparkle3", "color": "ffffff00", "attachment": "banner_ad_asset_sparkle", "blend": "additive" },
+	{ "name": "banner_ad_asset_sparkle4", "bone": "banner_ad_asset_sparkle4", "color": "ffffff00", "attachment": "banner_ad_asset_sparkle", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow", "bone": "banner_ad_soft_glow", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow13", "bone": "banner_ad_soft_glow18", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow4", "bone": "banner_ad_soft_glow6", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow16", "bone": "banner_ad_soft_glow22", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow7", "bone": "banner_ad_soft_glow10", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow19", "bone": "banner_ad_soft_glow26", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow10", "bone": "banner_ad_soft_glow14", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow22", "bone": "banner_ad_soft_glow30", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow2", "bone": "banner_ad_soft_glow3", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow14", "bone": "banner_ad_soft_glow19", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow5", "bone": "banner_ad_soft_glow7", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow17", "bone": "banner_ad_soft_glow23", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow8", "bone": "banner_ad_soft_glow11", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow20", "bone": "banner_ad_soft_glow27", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow11", "bone": "banner_ad_soft_glow15", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow23", "bone": "banner_ad_soft_glow31", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow3", "bone": "banner_ad_soft_glow4", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow15", "bone": "banner_ad_soft_glow20", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow6", "bone": "banner_ad_soft_glow8", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow18", "bone": "banner_ad_soft_glow24", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow9", "bone": "banner_ad_soft_glow12", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow21", "bone": "banner_ad_soft_glow28", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow12", "bone": "banner_ad_soft_glow16", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_soft_glow24", "bone": "banner_ad_soft_glow32", "color": "ffffff00", "attachment": "banner_ad_15x_T_coin_2", "blend": "additive" },
+	{ "name": "banner_ad_15x_big", "bone": "banner_ad_15x_big", "color": "ffffff00", "attachment": "banner_ad_15x_big" },
+	{ "name": "banner_ad_super_win", "bone": "banner_ad_super_win", "color": "ffffff00", "attachment": "banner_ad_super_win" },
+	{ "name": "gold_g2", "bone": "gold_g", "color": "ffffff00", "attachment": "gold_g" },
+	{ "name": "gold_g3", "bone": "gold_g", "color": "ffffff00", "attachment": "gold_g" },
+	{ "name": "gold_g4", "bone": "gold_g", "color": "ffffff00", "attachment": "gold_g" },
+	{ "name": "gold_g5", "bone": "gold_g", "color": "ffffff00", "attachment": "gold_g" },
+	{ "name": "gold_g6", "bone": "gold_g", "color": "ffffff00", "attachment": "gold_g" },
+	{ "name": "gold_g7", "bone": "gold_g", "color": "ffffff00", "attachment": "gold_g" },
+	{ "name": "gold_g8", "bone": "gold_g", "color": "ffffff00", "attachment": "gold_g" },
+	{ "name": "gold_g9", "bone": "gold_g", "color": "ffffff00", "attachment": "gold_g" },
+	{ "name": "gold_g10", "bone": "gold_g", "color": "ffffff00", "attachment": "gold_g" },
+	{ "name": "gold_g", "bone": "gold_g2", "color": "ffffff00", "attachment": "gold_g" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"banner_ad_15x": {
+				"banner_ad_15x": { "rotation": -90, "width": 63, "height": 65 }
+			},
+			"banner_ad_15x_big": {
+				"banner_ad_15x_big": { "width": 158, "height": 152 }
+			},
+			"banner_ad_15x_T_coin_1": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_2": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_3": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_4": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_5": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_6": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_7": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_8": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_9": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_10": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_11": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_12": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_13": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_14": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_15": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_16": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_17": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_18": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_19": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_15x_T_coin_20": {
+				"banner_ad_15x_T_coin_": {
+					"rotation": -90,
+					"width": 72,
+					"height": 73,
+					"sequence": { "count": 3, "setup": 1 }
+				}
+			},
+			"banner_ad_asset_sparkle": {
+				"banner_ad_asset_sparkle": { "rotation": -135.98, "width": 60, "height": 55 }
+			},
+			"banner_ad_asset_sparkle2": {
+				"banner_ad_asset_sparkle": { "rotation": -135.98, "width": 60, "height": 55 }
+			},
+			"banner_ad_asset_sparkle3": {
+				"banner_ad_asset_sparkle": { "rotation": -135.98, "width": 60, "height": 55 }
+			},
+			"banner_ad_asset_sparkle4": {
+				"banner_ad_asset_sparkle": { "rotation": -135.98, "width": 60, "height": 55 }
+			},
+			"banner_ad_iden": {
+				"banner_ad_iden": {
+					"x": 141.38,
+					"y": -63.01,
+					"scaleX": 1.0379,
+					"scaleY": 1.0379,
+					"rotation": -90,
+					"width": 155,
+					"height": 130
+				}
+			},
+			"banner_ad_reel_window": {
+				"banner_ad_reelwindow": { "x": 160.24, "rotation": -90, "width": 512, "height": 312 },
+				"banner_ad_reel_window": { "x": 160.24, "rotation": -90, "width": 513, "height": 312 }
+			},
+			"banner_ad_soft_glow": {
+				"banner_ad_15x_T_coin_2": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 72, "height": 73 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow2": {
+				"banner_ad_15x_T_coin_2": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 72, "height": 73 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow3": {
+				"banner_ad_15x_T_coin_2": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 72, "height": 73 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow4": {
+				"banner_ad_15x_T_coin_2": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 72, "height": 73 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow5": {
+				"banner_ad_15x_T_coin_2": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 72, "height": 73 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow6": {
+				"banner_ad_15x_T_coin_2": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 72, "height": 73 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow7": {
+				"banner_ad_15x_T_coin_2": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 72, "height": 73 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow8": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow9": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow10": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow11": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow12": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow13": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow14": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow15": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow16": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow17": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow18": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow19": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow20": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow21": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow22": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow23": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_soft_glow24": {
+				"banner_ad_15x_T_coin_2": { "path": "banner_ad_soft_glow", "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 },
+				"banner_ad_soft_glow": { "color": "ffd52cff", "x": -1.1, "rotation": -90, "width": 66, "height": 66 }
+			},
+			"banner_ad_super_win": {
+				"banner_ad_super_win": { "width": 143, "height": 294 }
+			},
+			"gold_g": {
+				"gold_g": { "width": 162, "height": 155 }
+			},
+			"gold_g2": {
+				"gold_g": { "x": -97.04, "y": 64.45, "scaleX": 0.7243, "scaleY": 0.7243, "width": 162, "height": 155 }
+			},
+			"gold_g3": {
+				"gold_g": { "x": -0.12, "y": 64.45, "scaleX": 0.7243, "scaleY": 0.7243, "width": 162, "height": 155 }
+			},
+			"gold_g4": {
+				"gold_g": { "x": 88.16, "y": 64.45, "scaleX": 0.7243, "scaleY": 0.7243, "width": 162, "height": 155 }
+			},
+			"gold_g5": {
+				"gold_g": { "x": 88.16, "y": 11.92, "scaleX": 0.7243, "scaleY": 0.7243, "width": 162, "height": 155 }
+			},
+			"gold_g6": {
+				"gold_g": { "x": 88.16, "y": 10.88, "scaleX": 0.7243, "scaleY": 0.7243, "width": 162, "height": 155 }
+			},
+			"gold_g7": {
+				"gold_g": { "x": -96.97, "y": 10.88, "scaleX": 0.7243, "scaleY": 0.7243, "width": 162, "height": 155 }
+			},
+			"gold_g8": {
+				"gold_g": { "x": -96.97, "y": -59.32, "scaleX": 0.7243, "scaleY": 0.7243, "width": 162, "height": 155 }
+			},
+			"gold_g9": {
+				"gold_g": { "x": -0.12, "y": -59.32, "scaleX": 0.7243, "scaleY": 0.7243, "width": 162, "height": 155 }
+			},
+			"gold_g10": {
+				"gold_g": { "x": 88.16, "y": -59.32, "scaleX": 0.7243, "scaleY": 0.7243, "width": 162, "height": 155 }
+			}
+		}
+	}
+],
+"animations": {
+	"guide_1": {
+		"slots": {
+			"banner_ad_asset_sparkle": {
+				"rgba": [
+					{
+						"color": "ffffff00",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 0.33, 0.222, 1 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffffff",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 1.1667,
+						"color": "ffffff00",
+						"curve": [ 1.278, 1, 1.389, 1, 1.278, 1, 1.389, 1, 1.278, 1, 1.389, 1, 1.278, 0, 1.389, 1 ]
+					},
+					{
+						"time": 1.5,
+						"color": "ffffffff",
+						"curve": [ 1.611, 1, 1.722, 1, 1.611, 1, 1.722, 1, 1.611, 1, 1.722, 1, 1.611, 1, 1.722, 0 ]
+					},
+					{ "time": 1.8333, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.3333,
+						"color": "ffffff00",
+						"curve": [ 2.444, 1, 2.556, 1, 2.444, 1, 2.556, 1, 2.444, 1, 2.556, 1, 2.444, 0, 2.556, 1 ]
+					},
+					{
+						"time": 2.6667,
+						"color": "ffffffff",
+						"curve": [ 2.778, 1, 2.889, 1, 2.778, 1, 2.889, 1, 2.778, 1, 2.889, 1, 2.778, 1, 2.889, 0 ]
+					},
+					{ "time": 3, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 3.4333,
+						"color": "ffffff00",
+						"curve": [ 3.544, 1, 3.656, 1, 3.544, 1, 3.656, 1, 3.544, 1, 3.656, 1, 3.544, 0, 3.656, 1 ]
+					},
+					{
+						"time": 3.7667,
+						"color": "ffffffff",
+						"curve": [ 3.878, 1, 3.989, 1, 3.878, 1, 3.989, 1, 3.878, 1, 3.989, 1, 3.878, 1, 3.989, 0 ]
+					},
+					{ "time": 4.1, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_asset_sparkle2": {
+				"rgba": [
+					{
+						"time": 0.4333,
+						"color": "ffffff00",
+						"curve": [ 0.544, 1, 0.656, 1, 0.544, 1, 0.656, 1, 0.544, 1, 0.656, 1, 0.544, 0.33, 0.656, 1 ]
+					},
+					{
+						"time": 0.7667,
+						"color": "ffffffff",
+						"curve": [ 0.878, 1, 0.989, 1, 0.878, 1, 0.989, 1, 0.878, 1, 0.989, 1, 0.878, 1, 0.989, 0 ]
+					},
+					{ "time": 1.1, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 1.4333,
+						"color": "ffffff00",
+						"curve": [ 1.544, 1, 1.656, 1, 1.544, 1, 1.656, 1, 1.544, 1, 1.656, 1, 1.544, 0, 1.656, 1 ]
+					},
+					{
+						"time": 1.7667,
+						"color": "ffffffff",
+						"curve": [ 1.878, 1, 1.989, 1, 1.878, 1, 1.989, 1, 1.878, 1, 1.989, 1, 1.878, 1, 1.989, 0 ]
+					},
+					{ "time": 2.1, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.4333,
+						"color": "ffffff00",
+						"curve": [ 2.544, 1, 2.656, 1, 2.544, 1, 2.656, 1, 2.544, 1, 2.656, 1, 2.544, 0, 2.656, 1 ]
+					},
+					{
+						"time": 2.7667,
+						"color": "ffffffff",
+						"curve": [ 2.878, 1, 2.989, 1, 2.878, 1, 2.989, 1, 2.878, 1, 2.989, 1, 2.878, 1, 2.989, 0 ]
+					},
+					{ "time": 3.1, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 3.4333,
+						"color": "ffffff00",
+						"curve": [ 3.544, 1, 3.656, 1, 3.544, 1, 3.656, 1, 3.544, 1, 3.656, 1, 3.544, 0, 3.656, 1 ]
+					},
+					{
+						"time": 3.7667,
+						"color": "ffffffff",
+						"curve": [ 3.878, 1, 3.989, 1, 3.878, 1, 3.989, 1, 3.878, 1, 3.989, 1, 3.878, 1, 3.989, 0 ]
+					},
+					{ "time": 4.1, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_asset_sparkle3": {
+				"rgba": [
+					{
+						"time": 0.6,
+						"color": "ffffff00",
+						"curve": [ 0.711, 1, 0.822, 1, 0.711, 1, 0.822, 1, 0.711, 1, 0.822, 1, 0.711, 0.33, 0.822, 1 ]
+					},
+					{
+						"time": 0.9333,
+						"color": "ffffffff",
+						"curve": [ 1.044, 1, 1.156, 1, 1.044, 1, 1.156, 1, 1.044, 1, 1.156, 1, 1.044, 1, 1.156, 0 ]
+					},
+					{ "time": 1.2667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 1.7667,
+						"color": "ffffff00",
+						"curve": [ 1.878, 1, 1.989, 1, 1.878, 1, 1.989, 1, 1.878, 1, 1.989, 1, 1.878, 0, 1.989, 1 ]
+					},
+					{
+						"time": 2.1,
+						"color": "ffffffff",
+						"curve": [ 2.211, 1, 2.322, 1, 2.211, 1, 2.322, 1, 2.211, 1, 2.322, 1, 2.211, 1, 2.322, 0 ]
+					},
+					{ "time": 2.4333, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.9333,
+						"color": "ffffff00",
+						"curve": [ 3.044, 1, 3.156, 1, 3.044, 1, 3.156, 1, 3.044, 1, 3.156, 1, 3.044, 0, 3.156, 1 ]
+					},
+					{
+						"time": 3.2667,
+						"color": "ffffffff",
+						"curve": [ 3.378, 1, 3.489, 1, 3.378, 1, 3.489, 1, 3.378, 1, 3.489, 1, 3.378, 1, 3.489, 0.33 ]
+					},
+					{ "time": 3.6, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_asset_sparkle4": {
+				"rgba": [
+					{
+						"time": 0.7667,
+						"color": "ffffff00",
+						"curve": [ 0.878, 1, 0.989, 1, 0.878, 1, 0.989, 1, 0.878, 1, 0.989, 1, 0.878, 0.33, 0.989, 1 ]
+					},
+					{
+						"time": 1.1,
+						"color": "ffffffff",
+						"curve": [ 1.211, 1, 1.322, 1, 1.211, 1, 1.322, 1, 1.211, 1, 1.322, 1, 1.211, 1, 1.322, 0 ]
+					},
+					{ "time": 1.4333, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 1.9333,
+						"color": "ffffff00",
+						"curve": [ 2.044, 1, 2.156, 1, 2.044, 1, 2.156, 1, 2.044, 1, 2.156, 1, 2.044, 0, 2.156, 1 ]
+					},
+					{
+						"time": 2.2667,
+						"color": "ffffffff",
+						"curve": [ 2.378, 1, 2.489, 1, 2.378, 1, 2.489, 1, 2.378, 1, 2.489, 1, 2.378, 1, 2.489, 0 ]
+					},
+					{ "time": 2.6, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 3.1,
+						"color": "ffffff00",
+						"curve": [ 3.211, 1, 3.322, 1, 3.211, 1, 3.322, 1, 3.211, 1, 3.322, 1, 3.211, 0, 3.322, 1 ]
+					},
+					{
+						"time": 3.4333,
+						"color": "ffffffff",
+						"curve": [ 3.544, 1, 3.656, 1, 3.544, 1, 3.656, 1, 3.544, 1, 3.656, 1, 3.544, 1, 3.656, 0 ]
+					},
+					{ "time": 3.7667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_reel_window": {
+				"attachment": [
+					{ "name": "banner_ad_reel_window" }
+				]
+			},
+			"banner_ad_soft_glow": {
+				"rgba": [
+					{
+						"time": 0.9,
+						"color": "ffffff00",
+						"curve": [ 0.933, 1, 0.967, 1, 0.933, 1, 0.967, 1, 0.933, 1, 0.967, 1, 0.933, 0.33, 0.967, 1 ]
+					},
+					{ "time": 1, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 2.3,
+						"color": "ffffffff",
+						"curve": [ 2.356, 1, 2.411, 1, 2.356, 1, 2.411, 1, 2.356, 1, 2.411, 1, 2.356, 1, 2.411, 0 ]
+					},
+					{ "time": 2.4667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.5,
+						"color": "ffffff00",
+						"curve": [ 2.533, 1, 2.567, 1, 2.533, 1, 2.567, 1, 2.533, 1, 2.567, 1, 2.533, 0, 2.567, 1 ]
+					},
+					{ "time": 2.6, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.9,
+						"color": "ffffffff",
+						"curve": [ 3.956, 1, 4.015, 1, 3.956, 1, 4.015, 1, 3.956, 1, 4.015, 1, 3.956, 1, 4.015, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow2": {
+				"rgba": [
+					{
+						"time": 0.3667,
+						"color": "ffffff00",
+						"curve": [ 0.4, 1, 0.433, 1, 0.4, 1, 0.433, 1, 0.4, 1, 0.433, 1, 0.4, 0.33, 0.433, 1 ]
+					},
+					{ "time": 0.4667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 2.0333,
+						"color": "ffffffff",
+						"curve": [ 2.089, 1, 2.144, 1, 2.089, 1, 2.144, 1, 2.089, 1, 2.144, 1, 2.089, 1, 2.144, 0 ]
+					},
+					{ "time": 2.2, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"color": "ffffff00",
+						"curve": [ 2.267, 1, 2.3, 1, 2.267, 1, 2.3, 1, 2.267, 1, 2.3, 1, 2.267, 0.33, 2.3, 1 ]
+					},
+					{ "time": 2.3333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.9,
+						"color": "ffffffff",
+						"curve": [ 3.956, 1, 4.011, 1, 3.956, 1, 4.011, 1, 3.956, 1, 4.011, 1, 3.956, 0.79, 4.011, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow3": {
+				"rgba": [
+					{
+						"color": "ffffff00",
+						"curve": [ 0.033, 1, 0.067, 1, 0.033, 1, 0.067, 1, 0.033, 1, 0.067, 1, 0.033, 0.33, 0.067, 1 ]
+					},
+					{ "time": 0.1, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 1.8333,
+						"color": "ffffffff",
+						"curve": [ 1.889, 1, 1.944, 1, 1.889, 1, 1.944, 1, 1.889, 1, 1.944, 1, 1.889, 1, 1.944, 0 ]
+					},
+					{ "time": 2, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"color": "ffffff00",
+						"curve": [ 2.1, 1, 2.133, 1, 2.1, 1, 2.133, 1, 2.1, 1, 2.133, 1, 2.1, 0.33, 2.133, 1 ]
+					},
+					{ "time": 2.1667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.9,
+						"color": "ffffffff",
+						"curve": [ 3.956, 1, 4.011, 1, 3.956, 1, 4.011, 1, 3.956, 1, 4.011, 1, 3.956, 0.67, 4.011, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow4": {
+				"rgba": [
+					{
+						"time": 0.9,
+						"color": "ffffff00",
+						"curve": [ 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 0.33, 0.989, 1 ]
+					},
+					{ "time": 1.0333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 2.2,
+						"color": "ffffffff",
+						"curve": [ 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 0 ]
+					},
+					{ "time": 2.4667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.5,
+						"color": "ffffff00",
+						"curve": [ 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 0, 2.589, 1 ]
+					},
+					{ "time": 2.6333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow5": {
+				"rgba": [
+					{
+						"time": 0.3667,
+						"color": "ffffff00",
+						"curve": [ 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 0.33, 0.456, 1 ]
+					},
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 1.9333,
+						"color": "ffffffff",
+						"curve": [ 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 0 ]
+					},
+					{ "time": 2.2, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"color": "ffffff00",
+						"curve": [ 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 0.33, 2.322, 1 ]
+					},
+					{ "time": 2.3667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 0.67, 3.978, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow6": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6, "color": "ffffffff" },
+					{ "time": 2, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.0667, "color": "ffffff00" },
+					{ "time": 2.2, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.6667, "color": "ffffffff" },
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow7": {
+				"rgba": [
+					{
+						"time": 0.9,
+						"color": "ffffff00",
+						"curve": [ 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 0.33, 0.989, 1 ]
+					},
+					{ "time": 1.0333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 2.2,
+						"color": "ffffffff",
+						"curve": [ 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 0 ]
+					},
+					{ "time": 2.4667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.5,
+						"color": "ffffff00",
+						"curve": [ 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 0, 2.589, 1 ]
+					},
+					{ "time": 2.6333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow8": {
+				"rgba": [
+					{
+						"time": 0.3667,
+						"color": "ffffff00",
+						"curve": [ 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 0.33, 0.456, 1 ]
+					},
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 1.9333,
+						"color": "ffffffff",
+						"curve": [ 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 0 ]
+					},
+					{ "time": 2.2, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"color": "ffffff00",
+						"curve": [ 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 0.33, 2.322, 1 ]
+					},
+					{ "time": 2.3667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 0.67, 3.978, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow9": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6, "color": "ffffffff" },
+					{ "time": 2, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.0667, "color": "ffffff00" },
+					{ "time": 2.2, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.6667, "color": "ffffffff" },
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow10": {
+				"rgba": [
+					{
+						"time": 0.9,
+						"color": "ffffff00",
+						"curve": [ 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 0.33, 0.989, 1 ]
+					},
+					{ "time": 1.0333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 2.2,
+						"color": "ffffffff",
+						"curve": [ 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 0 ]
+					},
+					{ "time": 2.4667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.5,
+						"color": "ffffff00",
+						"curve": [ 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 0, 2.589, 1 ]
+					},
+					{ "time": 2.6333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow11": {
+				"rgba": [
+					{
+						"time": 0.3667,
+						"color": "ffffff00",
+						"curve": [ 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 0.33, 0.456, 1 ]
+					},
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 1.9333,
+						"color": "ffffffff",
+						"curve": [ 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 0 ]
+					},
+					{ "time": 2.2, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"color": "ffffff00",
+						"curve": [ 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 0.33, 2.322, 1 ]
+					},
+					{ "time": 2.3667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 0.67, 3.978, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow12": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6, "color": "ffffffff" },
+					{ "time": 2, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.0667, "color": "ffffff00" },
+					{ "time": 2.2, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.6667, "color": "ffffffff" },
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow13": {
+				"rgba": [
+					{
+						"time": 0.9,
+						"color": "ffffff00",
+						"curve": [ 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 0.33, 0.989, 1 ]
+					},
+					{ "time": 1.0333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 2.2,
+						"color": "ffffffff",
+						"curve": [ 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 0 ]
+					},
+					{ "time": 2.4667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.5,
+						"color": "ffffff00",
+						"curve": [ 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 0, 2.589, 1 ]
+					},
+					{ "time": 2.6333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow14": {
+				"rgba": [
+					{
+						"time": 0.3667,
+						"color": "ffffff00",
+						"curve": [ 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 0.33, 0.456, 1 ]
+					},
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 1.9333,
+						"color": "ffffffff",
+						"curve": [ 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 0 ]
+					},
+					{ "time": 2.2, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"color": "ffffff00",
+						"curve": [ 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 0.33, 2.322, 1 ]
+					},
+					{ "time": 2.3667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 0.67, 3.978, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow15": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6, "color": "ffffffff" },
+					{ "time": 2, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.0667, "color": "ffffff00" },
+					{ "time": 2.2, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.6667, "color": "ffffffff" },
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow16": {
+				"rgba": [
+					{
+						"time": 0.9,
+						"color": "ffffff00",
+						"curve": [ 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 0.33, 0.989, 1 ]
+					},
+					{ "time": 1.0333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 2.2,
+						"color": "ffffffff",
+						"curve": [ 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 0 ]
+					},
+					{ "time": 2.4667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.5,
+						"color": "ffffff00",
+						"curve": [ 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 0, 2.589, 1 ]
+					},
+					{ "time": 2.6333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow17": {
+				"rgba": [
+					{
+						"time": 0.3667,
+						"color": "ffffff00",
+						"curve": [ 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 0.33, 0.456, 1 ]
+					},
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 1.9333,
+						"color": "ffffffff",
+						"curve": [ 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 0 ]
+					},
+					{ "time": 2.2, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"color": "ffffff00",
+						"curve": [ 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 0.33, 2.322, 1 ]
+					},
+					{ "time": 2.3667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 0.67, 3.978, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow18": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6, "color": "ffffffff" },
+					{ "time": 2, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.0667, "color": "ffffff00" },
+					{ "time": 2.2, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.6667, "color": "ffffffff" },
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow19": {
+				"rgba": [
+					{
+						"time": 0.9,
+						"color": "ffffff00",
+						"curve": [ 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 0.33, 0.989, 1 ]
+					},
+					{ "time": 1.0333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 2.2,
+						"color": "ffffffff",
+						"curve": [ 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 0 ]
+					},
+					{ "time": 2.4667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.5,
+						"color": "ffffff00",
+						"curve": [ 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 0, 2.589, 1 ]
+					},
+					{ "time": 2.6333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow20": {
+				"rgba": [
+					{
+						"time": 0.3667,
+						"color": "ffffff00",
+						"curve": [ 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 0.33, 0.456, 1 ]
+					},
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 1.9333,
+						"color": "ffffffff",
+						"curve": [ 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 0 ]
+					},
+					{ "time": 2.2, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"color": "ffffff00",
+						"curve": [ 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 0.33, 2.322, 1 ]
+					},
+					{ "time": 2.3667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 0.67, 3.978, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow21": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6, "color": "ffffffff" },
+					{ "time": 2, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.0667, "color": "ffffff00" },
+					{ "time": 2.2, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.6667, "color": "ffffffff" },
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow22": {
+				"rgba": [
+					{
+						"time": 0.9,
+						"color": "ffffff00",
+						"curve": [ 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 1, 0.989, 1, 0.944, 0.33, 0.989, 1 ]
+					},
+					{ "time": 1.0333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 2.2,
+						"color": "ffffffff",
+						"curve": [ 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 1, 2.289, 1, 2.378, 0 ]
+					},
+					{ "time": 2.4667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.5,
+						"color": "ffffff00",
+						"curve": [ 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 1, 2.589, 1, 2.544, 0, 2.589, 1 ]
+					},
+					{ "time": 2.6333, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 1, 3.889, 1, 3.983, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow23": {
+				"rgba": [
+					{
+						"time": 0.3667,
+						"color": "ffffff00",
+						"curve": [ 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 1, 0.456, 1, 0.411, 0.33, 0.456, 1 ]
+					},
+					{ "time": 0.5, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 1.9333,
+						"color": "ffffffff",
+						"curve": [ 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 1, 2.022, 1, 2.111, 0 ]
+					},
+					{ "time": 2.2, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"color": "ffffff00",
+						"curve": [ 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 1, 2.322, 1, 2.278, 0.33, 2.322, 1 ]
+					},
+					{ "time": 2.3667, "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 3.8,
+						"color": "ffffffff",
+						"curve": [ 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 1, 3.978, 1, 3.889, 0.67, 3.978, 0 ]
+					},
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_soft_glow24": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 1.6, "color": "ffffffff" },
+					{ "time": 2, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 2.0667, "color": "ffffff00" },
+					{ "time": 2.2, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 3.6667, "color": "ffffffff" },
+					{ "time": 4.0667, "color": "ffffff00" }
+				]
+			},
+			"gold_g": {
+				"rgba": [
+					{
+						"color": "ffffff6f",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 0.62, 0.222, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff" }
+				]
+			},
+			"gold_g2": {
+				"rgba": [
+					{
+						"color": "ffffff6f",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 0.62, 0.222, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff" }
+				]
+			},
+			"gold_g3": {
+				"rgba": [
+					{
+						"color": "ffffff6f",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 0.62, 0.222, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff" }
+				]
+			},
+			"gold_g4": {
+				"rgba": [
+					{
+						"color": "ffffff6f",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 0.62, 0.222, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff" }
+				]
+			},
+			"gold_g5": {
+				"rgba": [
+					{
+						"color": "ffffff6f",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 0.62, 0.222, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff" }
+				]
+			},
+			"gold_g6": {
+				"rgba": [
+					{
+						"color": "ffffff6f",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 0.62, 0.222, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff" }
+				]
+			},
+			"gold_g7": {
+				"rgba": [
+					{
+						"color": "ffffff6f",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 0.62, 0.222, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff" }
+				]
+			},
+			"gold_g8": {
+				"rgba": [
+					{
+						"color": "ffffff6f",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 0.62, 0.222, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff" }
+				]
+			},
+			"gold_g9": {
+				"rgba": [
+					{
+						"color": "ffffff6f",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 0.62, 0.222, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff" }
+				]
+			},
+			"gold_g10": {
+				"rgba": [
+					{
+						"color": "ffffff6f",
+						"curve": [ 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 1, 0.222, 1, 0.111, 0.62, 0.222, 1 ]
+					},
+					{ "time": 0.3333, "color": "ffffffff" }
+				]
+			}
+		},
+		"bones": {
+			"gold_g": {
+				"scale": [
+					{
+						"curve": [ 0.144, 1.145, 0.17, 1.436, 0.144, 1.145, 0.17, 1.436 ]
+					},
+					{
+						"time": 0.4333,
+						"x": 1.436,
+						"y": 1.436,
+						"curve": [ 0.568, 1.436, 0.878, 1, 0.568, 1.436, 0.878, 1 ]
+					},
+					{ "time": 1.1 }
+				]
+			},
+			"gold_g2": {
+				"scale": [
+					{
+						"time": 1.1,
+						"curve": [ 1.178, 1.071, 1.256, 1.214, 1.178, 1.071, 1.256, 1.214 ]
+					},
+					{
+						"time": 1.3333,
+						"x": 1.214,
+						"y": 1.214,
+						"curve": [ 1.478, 1.214, 1.622, 1, 1.478, 1.214, 1.622, 1 ]
+					},
+					{ "time": 1.7667, "curve": "stepped" },
+					{
+						"time": 2.1,
+						"curve": [ 2.178, 1.071, 2.256, 1.214, 2.178, 1.071, 2.256, 1.214 ]
+					},
+					{
+						"time": 2.3333,
+						"x": 1.214,
+						"y": 1.214,
+						"curve": [ 2.478, 1.214, 2.622, 1, 2.478, 1.214, 2.622, 1 ]
+					},
+					{ "time": 2.7667, "curve": "stepped" },
+					{
+						"time": 3.1,
+						"curve": [ 3.178, 1.071, 3.256, 1.214, 3.178, 1.071, 3.256, 1.214 ]
+					},
+					{
+						"time": 3.3333,
+						"x": 1.214,
+						"y": 1.214,
+						"curve": [ 3.478, 1.214, 3.622, 1, 3.478, 1.214, 3.622, 1 ]
+					},
+					{ "time": 3.7667 }
+				]
+			},
+			"banner_ad_soft_glow": {
+				"translate": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 69.19, 1.944, 138.39, 1.422, 25.32, 1.944, 50.64 ]
+					},
+					{ "time": 2.4667, "x": 207.58, "y": 75.96, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 69.19, 3.544, 138.39, 3.022, 25.32, 3.544, 50.64 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": 75.96 }
+				],
+				"scale": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 1.064, 1.944, 1.191, 1.422, 1.064, 1.944, 1.191 ]
+					},
+					{ "time": 2.4667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 1.064, 3.544, 1.191, 3.022, 1.064, 3.544, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"partical": {
+				"rotate": [
+					{ "value": 107.95 }
+				]
+			},
+			"banner_ad_soft_glow3": {
+				"translate": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 69.19, 1.589, 138.39, 0.978, -22.24, 1.589, -44.48 ]
+					},
+					{ "time": 2.2, "x": 207.58, "y": -66.73, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 69.19, 3.456, 138.39, 2.844, -22.24, 3.456, -44.48 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": -66.73 }
+				],
+				"scale": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 1.064, 1.589, 1.128, 0.978, 1.064, 1.589, 1.128 ]
+					},
+					{ "time": 2.2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 1.064, 3.459, 1.191, 2.844, 1.064, 3.459, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow4": {
+				"translate": [
+					{
+						"curve": [ 0.667, 69.19, 1.333, 138.39, 0.667, 0, 1.333, 0 ]
+					},
+					{ "time": 2, "x": 207.58, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 69.19, 3.4, 138.39, 2.733, 0, 3.4, 0 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "curve": "stepped" },
+					{ "time": 4.1 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.667, 1.064, 1.333, 1.191, 0.667, 1.064, 1.333, 1.191 ]
+					},
+					{ "time": 2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 1.064, 3.4, 1.191, 2.733, 1.064, 3.4, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow6": {
+				"translate": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 69.19, 1.944, 138.39, 1.422, 25.32, 1.944, 50.64 ]
+					},
+					{ "time": 2.4667, "x": 207.58, "y": 75.96, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 69.19, 3.544, 138.39, 3.022, 25.32, 3.544, 50.64 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": 75.96 }
+				],
+				"scale": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 1.064, 1.944, 1.191, 1.422, 1.064, 1.944, 1.191 ]
+					},
+					{ "time": 2.4667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 1.064, 3.544, 1.191, 3.022, 1.064, 3.544, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow7": {
+				"translate": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 69.19, 1.589, 138.39, 0.978, -22.24, 1.589, -44.48 ]
+					},
+					{ "time": 2.2, "x": 207.58, "y": -66.73, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 69.19, 3.456, 138.39, 2.844, -22.24, 3.456, -44.48 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": -66.73 }
+				],
+				"scale": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 1.064, 1.589, 1.128, 0.978, 1.064, 1.589, 1.128 ]
+					},
+					{ "time": 2.2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 1.064, 3.459, 1.191, 2.844, 1.064, 3.459, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow8": {
+				"translate": [
+					{
+						"curve": [ 0.667, 69.19, 1.333, 138.39, 0.667, 0, 1.333, 0 ]
+					},
+					{ "time": 2, "x": 207.58, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 69.19, 3.4, 138.39, 2.733, 0, 3.4, 0 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "curve": "stepped" },
+					{ "time": 4.1 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.667, 1.064, 1.333, 1.191, 0.667, 1.064, 1.333, 1.191 ]
+					},
+					{ "time": 2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 1.064, 3.4, 1.191, 2.733, 1.064, 3.4, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow10": {
+				"translate": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 69.19, 1.944, 138.39, 1.422, 25.32, 1.944, 50.64 ]
+					},
+					{ "time": 2.4667, "x": 207.58, "y": 75.96, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 69.19, 3.544, 138.39, 3.022, 25.32, 3.544, 50.64 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": 75.96 }
+				],
+				"scale": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 1.064, 1.944, 1.191, 1.422, 1.064, 1.944, 1.191 ]
+					},
+					{ "time": 2.4667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 1.064, 3.544, 1.191, 3.022, 1.064, 3.544, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow11": {
+				"translate": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 69.19, 1.589, 138.39, 0.978, -22.24, 1.589, -44.48 ]
+					},
+					{ "time": 2.2, "x": 207.58, "y": -66.73, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 69.19, 3.456, 138.39, 2.844, -22.24, 3.456, -44.48 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": -66.73 }
+				],
+				"scale": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 1.064, 1.589, 1.128, 0.978, 1.064, 1.589, 1.128 ]
+					},
+					{ "time": 2.2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 1.064, 3.459, 1.191, 2.844, 1.064, 3.459, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow12": {
+				"translate": [
+					{
+						"curve": [ 0.667, 69.19, 1.333, 138.39, 0.667, 0, 1.333, 0 ]
+					},
+					{ "time": 2, "x": 207.58, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 69.19, 3.4, 138.39, 2.733, 0, 3.4, 0 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "curve": "stepped" },
+					{ "time": 4.1 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.667, 1.064, 1.333, 1.191, 0.667, 1.064, 1.333, 1.191 ]
+					},
+					{ "time": 2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 1.064, 3.4, 1.191, 2.733, 1.064, 3.4, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow14": {
+				"translate": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 69.19, 1.944, 138.39, 1.422, 25.32, 1.944, 50.64 ]
+					},
+					{ "time": 2.4667, "x": 207.58, "y": 75.96, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 69.19, 3.544, 138.39, 3.022, 25.32, 3.544, 50.64 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": 75.96 }
+				],
+				"scale": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 1.064, 1.944, 1.191, 1.422, 1.064, 1.944, 1.191 ]
+					},
+					{ "time": 2.4667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 1.064, 3.544, 1.191, 3.022, 1.064, 3.544, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow15": {
+				"translate": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 69.19, 1.589, 138.39, 0.978, -22.24, 1.589, -44.48 ]
+					},
+					{ "time": 2.2, "x": 207.58, "y": -66.73, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 69.19, 3.456, 138.39, 2.844, -22.24, 3.456, -44.48 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": -66.73 }
+				],
+				"scale": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 1.064, 1.589, 1.128, 0.978, 1.064, 1.589, 1.128 ]
+					},
+					{ "time": 2.2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 1.064, 3.459, 1.191, 2.844, 1.064, 3.459, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow16": {
+				"translate": [
+					{
+						"curve": [ 0.667, 69.19, 1.333, 138.39, 0.667, 0, 1.333, 0 ]
+					},
+					{ "time": 2, "x": 207.58, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 69.19, 3.4, 138.39, 2.733, 0, 3.4, 0 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "curve": "stepped" },
+					{ "time": 4.1 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.667, 1.064, 1.333, 1.191, 0.667, 1.064, 1.333, 1.191 ]
+					},
+					{ "time": 2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 1.064, 3.4, 1.191, 2.733, 1.064, 3.4, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow18": {
+				"translate": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 69.19, 1.944, 138.39, 1.422, 25.32, 1.944, 50.64 ]
+					},
+					{ "time": 2.4667, "x": 207.58, "y": 75.96, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 69.19, 3.544, 138.39, 3.022, 25.32, 3.544, 50.64 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": 75.96 }
+				],
+				"scale": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 1.064, 1.944, 1.191, 1.422, 1.064, 1.944, 1.191 ]
+					},
+					{ "time": 2.4667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 1.064, 3.544, 1.191, 3.022, 1.064, 3.544, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow19": {
+				"translate": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 69.19, 1.589, 138.39, 0.978, -22.24, 1.589, -44.48 ]
+					},
+					{ "time": 2.2, "x": 207.58, "y": -66.73, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 69.19, 3.456, 138.39, 2.844, -22.24, 3.456, -44.48 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": -66.73 }
+				],
+				"scale": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 1.064, 1.589, 1.128, 0.978, 1.064, 1.589, 1.128 ]
+					},
+					{ "time": 2.2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 1.064, 3.459, 1.191, 2.844, 1.064, 3.459, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow20": {
+				"translate": [
+					{
+						"curve": [ 0.667, 69.19, 1.333, 138.39, 0.667, 0, 1.333, 0 ]
+					},
+					{ "time": 2, "x": 207.58, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 69.19, 3.4, 138.39, 2.733, 0, 3.4, 0 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "curve": "stepped" },
+					{ "time": 4.1 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.667, 1.064, 1.333, 1.191, 0.667, 1.064, 1.333, 1.191 ]
+					},
+					{ "time": 2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 1.064, 3.4, 1.191, 2.733, 1.064, 3.4, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow22": {
+				"translate": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 69.19, 1.944, 138.39, 1.422, 25.32, 1.944, 50.64 ]
+					},
+					{ "time": 2.4667, "x": 207.58, "y": 75.96, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 69.19, 3.544, 138.39, 3.022, 25.32, 3.544, 50.64 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": 75.96 }
+				],
+				"scale": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 1.064, 1.944, 1.191, 1.422, 1.064, 1.944, 1.191 ]
+					},
+					{ "time": 2.4667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 1.064, 3.544, 1.191, 3.022, 1.064, 3.544, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow23": {
+				"translate": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 69.19, 1.589, 138.39, 0.978, -22.24, 1.589, -44.48 ]
+					},
+					{ "time": 2.2, "x": 207.58, "y": -66.73, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 69.19, 3.456, 138.39, 2.844, -22.24, 3.456, -44.48 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": -66.73 }
+				],
+				"scale": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 1.064, 1.589, 1.128, 0.978, 1.064, 1.589, 1.128 ]
+					},
+					{ "time": 2.2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 1.064, 3.459, 1.191, 2.844, 1.064, 3.459, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow24": {
+				"translate": [
+					{
+						"curve": [ 0.667, 69.19, 1.333, 138.39, 0.667, 0, 1.333, 0 ]
+					},
+					{ "time": 2, "x": 207.58, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 69.19, 3.4, 138.39, 2.733, 0, 3.4, 0 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "curve": "stepped" },
+					{ "time": 4.1 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.667, 1.064, 1.333, 1.191, 0.667, 1.064, 1.333, 1.191 ]
+					},
+					{ "time": 2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 1.064, 3.4, 1.191, 2.733, 1.064, 3.4, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow26": {
+				"translate": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 69.19, 1.944, 138.39, 1.422, 25.32, 1.944, 50.64 ]
+					},
+					{ "time": 2.4667, "x": 207.58, "y": 75.96, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 69.19, 3.544, 138.39, 3.022, 25.32, 3.544, 50.64 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": 75.96 }
+				],
+				"scale": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 1.064, 1.944, 1.191, 1.422, 1.064, 1.944, 1.191 ]
+					},
+					{ "time": 2.4667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 1.064, 3.544, 1.191, 3.022, 1.064, 3.544, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow27": {
+				"translate": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 69.19, 1.589, 138.39, 0.978, -22.24, 1.589, -44.48 ]
+					},
+					{ "time": 2.2, "x": 207.58, "y": -66.73, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 69.19, 3.456, 138.39, 2.844, -22.24, 3.456, -44.48 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": -66.73 }
+				],
+				"scale": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 1.064, 1.589, 1.128, 0.978, 1.064, 1.589, 1.128 ]
+					},
+					{ "time": 2.2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 1.064, 3.459, 1.191, 2.844, 1.064, 3.459, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow28": {
+				"translate": [
+					{
+						"curve": [ 0.667, 69.19, 1.333, 138.39, 0.667, 0, 1.333, 0 ]
+					},
+					{ "time": 2, "x": 207.58, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 69.19, 3.4, 138.39, 2.733, 0, 3.4, 0 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "curve": "stepped" },
+					{ "time": 4.1 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.667, 1.064, 1.333, 1.191, 0.667, 1.064, 1.333, 1.191 ]
+					},
+					{ "time": 2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 1.064, 3.4, 1.191, 2.733, 1.064, 3.4, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow30": {
+				"translate": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 69.19, 1.944, 138.39, 1.422, 25.32, 1.944, 50.64 ]
+					},
+					{ "time": 2.4667, "x": 207.58, "y": 75.96, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 69.19, 3.544, 138.39, 3.022, 25.32, 3.544, 50.64 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": 75.96 }
+				],
+				"scale": [
+					{
+						"time": 0.9,
+						"curve": [ 1.422, 1.064, 1.944, 1.191, 1.422, 1.064, 1.944, 1.191 ]
+					},
+					{ "time": 2.4667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.5,
+						"curve": [ 3.022, 1.064, 3.544, 1.191, 3.022, 1.064, 3.544, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow31": {
+				"translate": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 69.19, 1.589, 138.39, 0.978, -22.24, 1.589, -44.48 ]
+					},
+					{ "time": 2.2, "x": 207.58, "y": -66.73, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 69.19, 3.456, 138.39, 2.844, -22.24, 3.456, -44.48 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "y": -66.73 }
+				],
+				"scale": [
+					{
+						"time": 0.3667,
+						"curve": [ 0.978, 1.064, 1.589, 1.128, 0.978, 1.064, 1.589, 1.128 ]
+					},
+					{ "time": 2.2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.2333,
+						"curve": [ 2.844, 1.064, 3.459, 1.191, 2.844, 1.064, 3.459, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"banner_ad_soft_glow32": {
+				"translate": [
+					{
+						"curve": [ 0.667, 69.19, 1.333, 138.39, 0.667, 0, 1.333, 0 ]
+					},
+					{ "time": 2, "x": 207.58, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 69.19, 3.4, 138.39, 2.733, 0, 3.4, 0 ]
+					},
+					{ "time": 4.0667, "x": 207.58, "curve": "stepped" },
+					{ "time": 4.1 }
+				],
+				"scale": [
+					{
+						"curve": [ 0.667, 1.064, 1.333, 1.191, 0.667, 1.064, 1.333, 1.191 ]
+					},
+					{ "time": 2, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{
+						"time": 2.0667,
+						"curve": [ 2.733, 1.064, 3.4, 1.191, 2.733, 1.064, 3.4, 1.191 ]
+					},
+					{ "time": 4.0667, "x": 1.191, "y": 1.191, "curve": "stepped" },
+					{ "time": 4.1 }
+				]
+			},
+			"partical2": {
+				"rotate": [
+					{ "value": 107.95 }
+				]
+			}
+		}
+	},
+	"guide_2": {
+		"slots": {
+			"banner_ad_15x": {
+				"rgba": [
+					{
+						"time": 1.1333,
+						"color": "ffffff00",
+						"curve": [ 1.189, 1, 1.244, 1, 1.189, 1, 1.244, 1, 1.189, 1, 1.244, 1, 1.189, 0.33, 1.244, 1 ]
+					},
+					{
+						"time": 1.3,
+						"color": "ffffffff",
+						"curve": [ 1.389, 1, 1.478, 1, 1.389, 1, 1.478, 1, 1.389, 1, 1.478, 1, 1.389, 1, 1.478, 0 ]
+					},
+					{ "time": 1.5667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_big": {
+				"rgba": [
+					{ "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 0.5333,
+						"color": "ffffffff",
+						"curve": [ 0.633, 1, 0.733, 1, 0.633, 1, 0.733, 1, 0.633, 1, 0.733, 1, 0.633, 0.67, 0.733, 0 ]
+					},
+					{ "time": 0.8333, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 1.1667,
+						"color": "ffffff00",
+						"curve": [ 1.256, 1, 1.344, 1, 1.256, 1, 1.344, 1, 1.256, 1, 1.344, 1, 1.256, 0.33, 1.344, 0.67 ]
+					},
+					{ "time": 1.4333, "color": "ffffffff" }
+				]
+			},
+			"banner_ad_15x_T_coin_1": {
+				"rgba": [
+					{ "time": 1.3333, "color": "ffffff00" },
+					{ "time": 1.3667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2, "color": "ffffffff" },
+					{ "time": 2.1333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_2": {
+				"rgba": [
+					{ "time": 1.6667, "color": "ffffff00" },
+					{ "time": 1.7, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.3, "color": "ffffffff" },
+					{ "time": 2.4333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_3": {
+				"rgba": [
+					{ "time": 1.5333, "color": "ffffff00" },
+					{ "time": 1.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.2, "color": "ffffffff" },
+					{ "time": 2.3333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_4": {
+				"rgba": [
+					{ "time": 1.3333, "color": "ffffff00" },
+					{ "time": 1.3667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2, "color": "ffffffff" },
+					{ "time": 2.1333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_5": {
+				"rgba": [
+					{ "time": 1.4333, "color": "ffffff00" },
+					{ "time": 1.4667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.0667, "color": "ffffffff" },
+					{ "time": 2.2, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_6": {
+				"rgba": [
+					{ "time": 1.3333, "color": "ffffff00" },
+					{ "time": 1.3667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2, "color": "ffffffff" },
+					{ "time": 2.1333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_7": {
+				"rgba": [
+					{ "time": 1.5333, "color": "ffffff00" },
+					{ "time": 1.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.2, "color": "ffffffff" },
+					{ "time": 2.3333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_8": {
+				"rgba": [
+					{ "time": 1.4333, "color": "ffffff00" },
+					{ "time": 1.4667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.0667, "color": "ffffffff" },
+					{ "time": 2.2, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_9": {
+				"rgba": [
+					{ "time": 1.3333, "color": "ffffff00" },
+					{ "time": 1.3667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2, "color": "ffffffff" },
+					{ "time": 2.1333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_10": {
+				"rgba": [
+					{ "time": 1.6667, "color": "ffffff00" },
+					{ "time": 1.7, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.3, "color": "ffffffff" },
+					{ "time": 2.4333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_11": {
+				"rgba": [
+					{ "time": 1.5333, "color": "ffffff00" },
+					{ "time": 1.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.2, "color": "ffffffff" },
+					{ "time": 2.3333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_12": {
+				"rgba": [
+					{ "time": 1.6667, "color": "ffffff00" },
+					{ "time": 1.7, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.3, "color": "ffffffff" },
+					{ "time": 2.4333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_13": {
+				"rgba": [
+					{ "time": 1.3333, "color": "ffffff00" },
+					{ "time": 1.3667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2, "color": "ffffffff" },
+					{ "time": 2.1333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_14": {
+				"rgba": [
+					{ "time": 1.6667, "color": "ffffff00" },
+					{ "time": 1.7, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.3, "color": "ffffffff" },
+					{ "time": 2.4333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_15": {
+				"rgba": [
+					{ "time": 1.6667, "color": "ffffff00" },
+					{ "time": 1.7, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.3, "color": "ffffffff" },
+					{ "time": 2.4333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_16": {
+				"rgba": [
+					{ "time": 1.5333, "color": "ffffff00" },
+					{ "time": 1.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.2, "color": "ffffffff" },
+					{ "time": 2.3333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_17": {
+				"rgba": [
+					{ "time": 1.7667, "color": "ffffff00" },
+					{ "time": 1.8, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.4333, "color": "ffffffff" },
+					{ "time": 2.5667, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_18": {
+				"rgba": [
+					{ "time": 1.3333, "color": "ffffff00" },
+					{ "time": 1.3667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2, "color": "ffffffff" },
+					{ "time": 2.1333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_19": {
+				"rgba": [
+					{ "time": 1.5333, "color": "ffffff00" },
+					{ "time": 1.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.2, "color": "ffffffff" },
+					{ "time": 2.3333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_15x_T_coin_20": {
+				"rgba": [
+					{ "time": 1.5333, "color": "ffffff00" },
+					{ "time": 1.5667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 2.2, "color": "ffffffff" },
+					{ "time": 2.3333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_asset_sparkle": {
+				"rgba": [
+					{
+						"color": "ffffff00",
+						"curve": [ 0.144, 1, 0.289, 1, 0.144, 1, 0.289, 1, 0.144, 1, 0.289, 1, 0.144, 0.33, 0.289, 1 ]
+					},
+					{
+						"time": 0.4333,
+						"color": "ffffffff",
+						"curve": [ 0.544, 1, 0.656, 1, 0.544, 1, 0.656, 1, 0.544, 1, 0.656, 1, 0.544, 1, 0.656, 0 ]
+					},
+					{ "time": 0.7667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 1.2667,
+						"color": "ffffff00",
+						"curve": [ 1.378, 1, 1.489, 1, 1.378, 1, 1.489, 1, 1.378, 1, 1.489, 1, 1.378, 0, 1.489, 1 ]
+					},
+					{
+						"time": 1.6,
+						"color": "ffffffff",
+						"curve": [ 1.711, 1, 1.822, 1, 1.711, 1, 1.822, 1, 1.711, 1, 1.822, 1, 1.711, 1, 1.822, 0 ]
+					},
+					{ "time": 1.9333, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_asset_sparkle2": {
+				"rgba": [
+					{
+						"time": 0.4333,
+						"color": "ffffff00",
+						"curve": [ 0.544, 1, 0.656, 1, 0.544, 1, 0.656, 1, 0.544, 1, 0.656, 1, 0.544, 0.33, 0.656, 1 ]
+					},
+					{
+						"time": 0.7667,
+						"color": "ffffffff",
+						"curve": [ 0.878, 1, 0.989, 1, 0.878, 1, 0.989, 1, 0.878, 1, 0.989, 1, 0.878, 1, 0.989, 0 ]
+					},
+					{ "time": 1.1, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_asset_sparkle3": {
+				"rgba": [
+					{
+						"time": 0.6,
+						"color": "ffffff00",
+						"curve": [ 0.711, 1, 0.822, 1, 0.711, 1, 0.822, 1, 0.711, 1, 0.822, 1, 0.711, 0.33, 0.822, 1 ]
+					},
+					{
+						"time": 0.9333,
+						"color": "ffffffff",
+						"curve": [ 1.044, 1, 1.156, 1, 1.044, 1, 1.156, 1, 1.044, 1, 1.156, 1, 1.044, 1, 1.156, 0 ]
+					},
+					{ "time": 1.2667, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 1.4333,
+						"color": "ffffff00",
+						"curve": [ 1.544, 1, 1.656, 1, 1.544, 1, 1.656, 1, 1.544, 1, 1.656, 1, 1.544, 0, 1.656, 1 ]
+					},
+					{
+						"time": 1.7667,
+						"color": "ffffffff",
+						"curve": [ 2.544, 1, 3.322, 1, 2.544, 1, 3.322, 1, 2.544, 1, 3.322, 1, 2.544, 1, 3.322, 0 ]
+					},
+					{ "time": 4.1, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_asset_sparkle4": {
+				"rgba": [
+					{
+						"time": 0.7667,
+						"color": "ffffff00",
+						"curve": [ 0.878, 1, 0.989, 1, 0.878, 1, 0.989, 1, 0.878, 1, 0.989, 1, 0.878, 0.33, 0.989, 1 ]
+					},
+					{
+						"time": 1.1,
+						"color": "ffffffff",
+						"curve": [ 1.211, 1, 1.322, 1, 1.211, 1, 1.322, 1, 1.211, 1, 1.322, 1, 1.211, 1, 1.322, 0 ]
+					},
+					{
+						"time": 1.4333,
+						"color": "ffffff00",
+						"curve": [ 1.544, 1, 1.656, 1, 1.544, 1, 1.656, 1, 1.544, 1, 1.656, 1, 1.544, 0, 1.656, 1 ]
+					},
+					{
+						"time": 1.7667,
+						"color": "ffffffff",
+						"curve": [ 2.544, 1, 3.322, 1, 2.544, 1, 3.322, 1, 2.544, 1, 3.322, 1, 2.544, 1, 3.322, 0 ]
+					},
+					{ "time": 4.1, "color": "ffffff00" }
+				]
+			},
+			"banner_ad_iden": {
+				"rgba": [
+					{ "color": "ffffff90", "curve": "stepped" },
+					{
+						"time": 0.6667,
+						"color": "ffffff90",
+						"curve": [ 0.778, 1, 0.889, 1, 0.778, 1, 0.889, 1, 0.778, 1, 0.889, 1, 0.778, 0.38, 0.889, 0 ]
+					},
+					{ "time": 1, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 1.3,
+						"color": "ffffff00",
+						"curve": [ 1.389, 1, 1.478, 1, 1.389, 1, 1.478, 1, 1.389, 1, 1.478, 1, 1.389, 0.19, 1.478, 0.38 ]
+					},
+					{ "time": 1.5667, "color": "ffffff90" }
+				]
+			},
+			"banner_ad_super_win": {
+				"rgba": [
+					{ "color": "ffffffff", "curve": "stepped" },
+					{
+						"time": 0.6667,
+						"color": "ffffffff",
+						"curve": [ 0.778, 1, 0.889, 1, 0.778, 1, 0.889, 1, 0.778, 1, 0.889, 1, 0.778, 0.67, 0.889, 0 ]
+					},
+					{ "time": 1, "color": "ffffff00", "curve": "stepped" },
+					{
+						"time": 1.4333,
+						"color": "ffffff00",
+						"curve": [ 1.586, 1, 1.581, 1, 1.586, 1, 1.581, 1, 1.586, 1, 1.581, 1, 1.586, 0, 1.581, 1 ]
+					},
+					{ "time": 1.7333, "color": "ffffffff" }
+				]
+			}
+		},
+		"bones": {
+			"banner_ad_15x": {
+				"scale": [
+					{
+						"time": 1.1,
+						"curve": [ 1.156, 1.028, 1.211, 1.085, 1.156, 1.028, 1.211, 1.085 ]
+					},
+					{
+						"time": 1.2667,
+						"x": 1.085,
+						"y": 1.085,
+						"curve": [ 1.356, 1.085, 1.444, 1, 1.356, 1.085, 1.444, 1 ]
+					},
+					{ "time": 1.5333 }
+				]
+			},
+			"banner_ad_15x_big": {
+				"scale": [
+					{
+						"curve": [ 0.078, 1.026, 0.157, 1.077, 0.078, 1.026, 0.157, 1.077 ]
+					},
+					{
+						"time": 0.2333,
+						"x": 1.077,
+						"y": 1.077,
+						"curve": [ 0.379, 1.077, 0.522, 1, 0.379, 1.077, 0.522, 1 ]
+					},
+					{ "time": 0.6667, "curve": "stepped" },
+					{
+						"time": 1.1667,
+						"curve": [ 1.256, 1, 1.344, 1.091, 1.256, 1, 1.344, 1.091 ]
+					},
+					{
+						"time": 1.4333,
+						"x": 1.091,
+						"y": 1.091,
+						"curve": [ 1.478, 1.091, 1.522, 1, 1.478, 1.091, 1.522, 1 ]
+					},
+					{ "time": 1.5667 }
+				]
+			},
+			"banner_ad_15x_T_coin_1": {
+				"translate": [
+					{ "time": 1.3333 },
+					{ "time": 2.1333, "x": 281.73 }
+				],
+				"scale": [
+					{ "time": 1.3333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.1333 }
+				]
+			},
+			"banner_ad_super_win": {
+				"scale": [
+					{
+						"curve": [ 0.078, 1.078, 0.156, 1.235, 0.078, 1.078, 0.156, 1.235 ]
+					},
+					{
+						"time": 0.2333,
+						"x": 1.235,
+						"y": 1.235,
+						"curve": [ 0.378, 1.235, 0.522, 1, 0.378, 1.235, 0.522, 1 ]
+					},
+					{ "time": 0.6667, "curve": "stepped" },
+					{
+						"time": 1.4333,
+						"curve": [ 1.536, 1, 1.633, 1.101, 1.536, 1, 1.633, 1.101 ]
+					},
+					{
+						"time": 1.7333,
+						"x": 1.101,
+						"y": 1.101,
+						"curve": [ 1.778, 1.101, 1.824, 1, 1.778, 1.101, 1.824, 1 ]
+					},
+					{ "time": 1.8667 }
+				]
+			},
+			"banner_ad_15x_T_coin_4": {
+				"translate": [
+					{ "time": 1.6667 },
+					{ "time": 2.4333, "x": 209.27, "y": -165.48 }
+				],
+				"scale": [
+					{ "time": 1.6667, "x": 0.2, "y": 0.2 },
+					{ "time": 2.4333 }
+				]
+			},
+			"banner_ad_15x_T_coin_5": {
+				"translate": [
+					{ "time": 1.5333 },
+					{ "time": 2.3333, "x": 209.27, "y": 164.57, "curve": "stepped" },
+					{ "time": 2.3667 }
+				],
+				"scale": [
+					{ "time": 1.5333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.3333, "curve": "stepped" },
+					{ "time": 2.3667, "x": 0.2, "y": 0.2 }
+				]
+			},
+			"banner_ad_15x_T_coin_6": {
+				"translate": [
+					{ "time": 1.3333 },
+					{ "time": 2.1333, "x": 52.93, "y": 260.11 }
+				],
+				"scale": [
+					{ "time": 1.3333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.1333 }
+				]
+			},
+			"banner_ad_15x_T_coin_7": {
+				"translate": [
+					{ "time": 1.4333 },
+					{ "time": 2.2, "x": 52.93, "y": -267.96 }
+				],
+				"scale": [
+					{ "time": 1.4333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.2 }
+				]
+			},
+			"banner_ad_15x_T_coin_9": {
+				"translate": [
+					{ "time": 1.3333 },
+					{ "time": 2.1333, "x": 281.73, "curve": "stepped" },
+					{ "time": 2.1667 }
+				],
+				"scale": [
+					{ "time": 1.3333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.1333, "curve": "stepped" },
+					{ "time": 2.1667, "x": 0.2, "y": 0.2 }
+				]
+			},
+			"banner_ad_15x_T_coin_10": {
+				"translate": [
+					{ "time": 1.5333 },
+					{ "time": 2.3333, "x": 209.27, "y": -165.48, "curve": "stepped" },
+					{ "time": 2.3667 }
+				],
+				"scale": [
+					{ "time": 1.5333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.3333, "curve": "stepped" },
+					{ "time": 2.3667, "x": 0.2, "y": 0.2 }
+				]
+			},
+			"banner_ad_15x_T_coin_11": {
+				"translate": [
+					{ "time": 1.4333 },
+					{ "time": 2.2, "x": 209.27, "y": 164.57 }
+				],
+				"scale": [
+					{ "time": 1.4333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.2 }
+				]
+			},
+			"banner_ad_15x_T_coin_12": {
+				"translate": [
+					{ "time": 1.3333 },
+					{ "time": 2.1333, "x": 52.93, "y": 260.11 }
+				],
+				"scale": [
+					{ "time": 1.3333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.1333 }
+				]
+			},
+			"banner_ad_15x_T_coin_13": {
+				"translate": [
+					{ "time": 1.6667 },
+					{ "time": 2.4333, "x": 52.93, "y": -267.96 }
+				],
+				"scale": [
+					{ "time": 1.6667, "x": 0.2, "y": 0.2 },
+					{ "time": 2.4333 }
+				]
+			},
+			"banner_ad_15x_T_coin_16": {
+				"translate": [
+					{ "time": 1.5333 },
+					{ "time": 2.3333, "x": 281.73 }
+				],
+				"scale": [
+					{ "time": 1.5333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.3333 }
+				]
+			},
+			"banner_ad_15x_T_coin_17": {
+				"translate": [
+					{ "time": 1.6667 },
+					{ "time": 2.4333, "x": 209.27, "y": -165.48 }
+				],
+				"scale": [
+					{ "time": 1.6667, "x": 0.2, "y": 0.2 },
+					{ "time": 2.4333 }
+				]
+			},
+			"banner_ad_15x_T_coin_18": {
+				"translate": [
+					{ "time": 1.3333 },
+					{ "time": 2.1333, "x": 209.27, "y": 164.57, "curve": "stepped" },
+					{ "time": 2.1667 }
+				],
+				"scale": [
+					{ "time": 1.3333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.1333, "curve": "stepped" },
+					{ "time": 2.1667, "x": 0.2, "y": 0.2 }
+				]
+			},
+			"banner_ad_15x_T_coin_19": {
+				"translate": [
+					{ "time": 1.6667 },
+					{ "time": 2.4333, "x": 52.93, "y": 260.11 }
+				],
+				"scale": [
+					{ "time": 1.6667, "x": 0.2, "y": 0.2 },
+					{ "time": 2.4333 }
+				]
+			},
+			"banner_ad_15x_T_coin_20": {
+				"translate": [
+					{ "time": 1.6667 },
+					{ "time": 2.4333, "x": 52.93, "y": -267.96 }
+				],
+				"scale": [
+					{ "time": 1.6667, "x": 0.2, "y": 0.2 },
+					{ "time": 2.4333 }
+				]
+			},
+			"banner_ad_15x_T_coin_22": {
+				"translate": [
+					{ "time": 1.5333 },
+					{ "time": 2.3333, "x": 281.73 }
+				],
+				"scale": [
+					{ "time": 1.5333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.3333 }
+				]
+			},
+			"banner_ad_15x_T_coin_23": {
+				"translate": [
+					{ "time": 1.7667 },
+					{ "time": 2.5667, "x": 209.27, "y": -165.48 }
+				],
+				"scale": [
+					{ "time": 1.7667, "x": 0.2, "y": 0.2 },
+					{ "time": 2.5667 }
+				]
+			},
+			"banner_ad_15x_T_coin_24": {
+				"translate": [
+					{ "time": 1.3333 },
+					{ "time": 2.1333, "x": 209.27, "y": 164.57, "curve": "stepped" },
+					{ "time": 2.1667 }
+				],
+				"scale": [
+					{ "time": 1.3333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.1333, "curve": "stepped" },
+					{ "time": 2.1667, "x": 0.2, "y": 0.2 }
+				]
+			},
+			"banner_ad_15x_T_coin_25": {
+				"translate": [
+					{ "time": 1.5333 },
+					{ "time": 2.3333, "x": 52.93, "y": 260.11 }
+				],
+				"scale": [
+					{ "time": 1.5333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.3333 }
+				]
+			},
+			"banner_ad_15x_T_coin_26": {
+				"translate": [
+					{ "time": 1.5333 },
+					{ "time": 2.3333, "x": 52.93, "y": -267.96 }
+				],
+				"scale": [
+					{ "time": 1.5333, "x": 0.2, "y": 0.2 },
+					{ "time": 2.3333 }
+				]
+			},
+			"banner_ad_15x_T_coin_3": {
+				"translate": [
+					{ "x": 9.66, "y": 40.14 }
+				]
+			},
+			"banner_ad_15x_T_coin_14": {
+				"translate": [
+					{ "x": 9.66, "y": 40.14 }
+				]
+			}
+		},
+		"attachments": {
+			"default": {
+				"banner_ad_15x_T_coin_1": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.3333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_3": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.5333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_4": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.3333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_6": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.3333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_7": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.5333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_9": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.3333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_11": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.5333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_13": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.3333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_16": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.5333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_17": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.7667, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_18": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.3333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_19": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.5333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				},
+				"banner_ad_15x_T_coin_20": {
+					"banner_ad_15x_T_coin_": {
+						"sequence": [
+							{ "time": 1.5333, "mode": "loop", "index": 1, "delay": 0.0833 }
+						]
+					}
+				}
+			}
+		}
+	}
+}
+}
