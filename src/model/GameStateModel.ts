@@ -97,7 +97,7 @@ export class GameStateModel {
 
     applyResult(result : any){
         this._lastResult = result;
-        this._totalWin = result?.winAmount ?? 0;
+        this._totalWin = result?.totalWin ?? 0;
         this._balance += this._totalWin;
     }
 

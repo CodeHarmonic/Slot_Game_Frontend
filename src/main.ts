@@ -7,6 +7,8 @@ import { GameEvent } from "./core/types";
 
 import { GameController } from "./controller/GameController";
 import { GameStateModel } from "./model/GameStateModel";
+import { PlayerModel } from "./model/PlayerModel";
+import { SpinResultModel } from "./model/SpinResultModel";
 
 import { Scene } from "./view/Scene";
 import { SpinTimeline } from "./core/timelines/SpinTimeline";
@@ -14,8 +16,11 @@ import { SocketService } from "./services/SocketService";
 
 // Asset Management
 import { AssetLoader } from "./assets/AssetLoader";
-import { defaultManifest } from "./assets/AssetManifest";
 import { LoadingScreen } from "./view/ui/LoadingScreen";
+
+// Game Definition
+import { fortuneGemsDef } from "./games/fortune-gems";
+import { deriveLayout } from "./config/GameDefinition";
 
 (async () => {
   console.log("[MAIN] ====================================");
@@ -45,7 +50,7 @@ import { LoadingScreen } from "./view/ui/LoadingScreen";
 
   // Initialize asset loader
   console.log("[MAIN] Initializing AssetLoader with manifest...");
-  const assetLoader = new AssetLoader(defaultManifest);
+  const assetLoader = new AssetLoader(fortuneGemsDef.manifest);
 
   try {
     await assetLoader.init();
@@ -53,7 +58,7 @@ import { LoadingScreen } from "./view/ui/LoadingScreen";
 
     // Load core bundles with progress tracking
     console.log("[MAIN] Loading core asset bundles...");
-    const coreBundles = ["ui-buttons-spin", "ui-meters"];
+    const coreBundles = fortuneGemsDef.coreBundles;
 
     await assetLoader.loadBundles(coreBundles, (progress) => {
       loadingScreen.updateProgress(progress);
@@ -82,7 +87,9 @@ import { LoadingScreen } from "./view/ui/LoadingScreen";
   const stateMachine = new GameStateMachine(eventBus);
   const timelineManager = new TimelineManager();
   const gameStateModel = new GameStateModel();
-  console.log("[MAIN] Core systems created: EventBus, GameStateMachine, TimelineManager, GameStateModel");
+  const playerModel = new PlayerModel(gameStateModel);
+  const spinResultModel = new SpinResultModel(gameStateModel);
+  console.log("[MAIN] Core systems created: EventBus, GameStateMachine, TimelineManager, Models");
 
   // --------------------
   // SERVICES
@@ -100,6 +107,8 @@ import { LoadingScreen } from "./view/ui/LoadingScreen";
     stateMachine,
     eventBus,
     gameStateModel,
+    playerModel,
+    spinResultModel,
     socketService,
     timelineManager
   );
@@ -108,8 +117,11 @@ import { LoadingScreen } from "./view/ui/LoadingScreen";
   // --------------------
   // SCENE (VIEW ROOT)
   // --------------------
-  console.log("[MAIN] Creating Scene with AssetLoader...");
+  console.log("[MAIN] Creating Scene with GameDefinition...");
+  const layout = deriveLayout(fortuneGemsDef);
   const scene = new Scene(
+    fortuneGemsDef,
+    layout,
     () => {
       console.log("[MAIN] Scene callback - Forwarding spin click to GameController");
       gameController.spin();
@@ -122,8 +134,8 @@ import { LoadingScreen } from "./view/ui/LoadingScreen";
   // --------------------
   // UPDATE LOOP (Reel animation)
   // --------------------
-  app.ticker.add(() => {
-    scene.update?.();
+  app.ticker.add((dt) => {
+    scene.update(dt);
   });
 
   // --------------------
@@ -140,9 +152,9 @@ import { LoadingScreen } from "./view/ui/LoadingScreen";
   console.log("[MAIN] Scheduling background asset loading...");
   setTimeout(() => {
     console.log("[MAIN] Background loading additional assets...");
-    assetLoader.backgroundLoadBundle("ui-panels-settings");
-    assetLoader.backgroundLoadBundle("ui-popups-bonus");
-    assetLoader.backgroundLoadBundle("ui-popups-errors");
+    fortuneGemsDef.backgroundBundles?.forEach((bundle) => {
+      assetLoader.backgroundLoadBundle(bundle);
+    });
   }, 3000);
 
   console.log("[MAIN] ====================================");

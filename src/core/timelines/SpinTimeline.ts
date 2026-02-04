@@ -25,21 +25,12 @@ export class SpinTimeline implements Timeline {
     return this.completed;
   }
 
-  stop() {
-    console.log("[TIMELINE] SpinTimeline.stop() - Stopping spin animation");
+  stop(result?: any) {
+    console.log("[TIMELINE] SpinTimeline.stop() - Stopping spin animation", result ? "with result" : "without result");
     if (this.timeoutId) {
       clearTimeout(this.timeoutId);
     }
 
-    this.scene.stopSpin();
-    this.completed = true;
-  }
-
-  /**
-   * Called externally to stop the spin with result
-   */
-  stopWithResult(result: any) {
-    console.log("[TIMELINE] SpinTimeline.stopWithResult() - Stopping with result:", result);
     this.scene.stopSpin(result);
     this.completed = true;
   }

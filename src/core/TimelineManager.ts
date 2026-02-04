@@ -1,6 +1,6 @@
 export interface Timeline {
     start(): void;
-    stop?(): void;
+    stop?(result?: any): void;
     isComplete(): boolean;
 }
 
@@ -35,9 +35,9 @@ export class TimelineManager {
     /**
      * Force stop the current timeline
      */
-    stopCurrent(){
+    stopCurrent(result?: any){
         if(this.activeTimeline && this.activeTimeline.stop){
-            this.activeTimeline.stop();
+            this.activeTimeline.stop(result);
         }
         this.activeTimeline = null;
     }

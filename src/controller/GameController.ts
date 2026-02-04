@@ -1,5 +1,7 @@
 import { GameStateMachine } from "../core/GameStateMachine";
 import { GameStateModel } from "../model/GameStateModel";
+import { SpinResultModel } from "../model/SpinResultModel";
+import { PlayerModel } from "../model/PlayerModel";
 import { EventBus } from "../core/EventBus";
 import { GameEvent } from "../core/types";
 import { SocketService } from "../services/SocketService";
@@ -9,7 +11,9 @@ export class GameController {
     constructor(
         private state: GameStateMachine,
         private events: EventBus,
-        private model : GameStateModel,
+        private model: GameStateModel,
+        private player: PlayerModel,
+        private spinResult: SpinResultModel,
         private socketService: SocketService,
         private timelineManager: TimelineManager
     ){
@@ -24,76 +28,59 @@ export class GameController {
         this.events.on(GameEvent.RESULT_RECEIVED, (data)=>{
             console.log("[CONTROLLER] GameController - Received RESULT_RECEIVED event from socket with data:", data);
 
-            // 1. Update Model with result data
-            console.log(`[CONTROLLER] GameController - Updating model with result:`, data);
-            this.model.applyResult(data);
-
-            // 2. Transition state from SPINNING to RESULT
-            console.log(`[CONTROLLER] GameController - Transitioning to RESULT state`);
+            // 1. Transition state from SPINNING to RESULT
             this.state.applyResult();
 
-            // 3. Stop the timeline with the result
-            console.log("[CONTROLLER] GameController - Stopping timeline with result");
-            this.timelineManager.stopCurrent();
+            // 2. Update models with result data
+            this.model.applyResult(data);
+            this.spinResult.applyResult(data);
+            this.player.applyWin(data.totalWin ?? 0);
+
+            console.log(`[CONTROLLER] Win: ${data.totalWin}, Multiplier: ${data.multiplier}x, Balance: ${this.player.balance}`);
+
+            // 3. Stop the timeline with the result (drives reel stop animation)
+            this.timelineManager.stopCurrent(data);
 
             // 4. After a brief moment, reset to IDLE
             setTimeout(() => {
-                console.log("[CONTROLLER] GameController - Resetting to IDLE state");
                 this.reset();
             }, 1000);
         });
 
         this.events.on(GameEvent.STATE_CHANGED, ({next})=>{
-            console.log(`[CONTROLLER] GameController - Received STATE_CHANGED event, updating model to: ${next}`);
             this.model.setState(next);
         });
     }
 
     spin(){
-        console.log(`[CONTROLLER] GameController.spin() - Received spin request at state: ${this.state.getState()}`);
-
-        // 1 Ask Model (rules)
+        // 1. Ask Model (rules)
         if(!this.model.canSpin()) {
-            console.log(`[CONTROLLER] GameController.spin() - Cannot spin, validation failed`);
+            console.log(`[CONTROLLER] Cannot spin (state: ${this.state.getState()}, balance: ${this.player.balance})`);
             return;
         }
 
-        // 2 Update model (data) - state will be set via STATE_CHANGED event
+        // 2. Deduct bet
         this.model.deductBet();
+        this.player.deductBet();
 
-        // 3 Request spin from backend via WebSocket
-        console.log(`[CONTROLLER] GameController.spin() - Requesting spin from backend via socket`);
+        // 3. Reset previous result
+        this.spinResult.reset();
+
+        // 4. Request spin from backend via WebSocket
         this.socketService.requestSpin(this.model.bet);
 
-        // 4 Drive flow - this triggers STATE_CHANGED which updates model
-        console.log(`[CONTROLLER] GameController.spin() - Triggering state machine transition`);
+        // 5. Drive flow - triggers STATE_CHANGED → SPINNING
         this.state.spin();
     }
 
-    applyResult(result?: any){
-        // Use result from socket, or mock data if not provided
-        const resultData = result || {
-            winAmount: 50
-        };
-
-        console.log(`[CONTROLLER] GameController.applyResult() - Applying result to model:`, resultData);
-
-        // 1. Update Model with truth
-        this.model.applyResult(resultData);
-
-        // 2. Drive flow
-        this.state.applyResult();
-    }
-
     reset(){
-        // 1. Reset model round data
         this.model.resetRound();
-
-        // 2. Drive flow - this triggers STATE_CHANGED which updates model state
+        this.player.resetRound();
+        this.spinResult.reset();
         this.state.reset();
     }
 
     getState(){
-        this.state.getState();
+        return this.state.getState();
     }
 }
