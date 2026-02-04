@@ -6,6 +6,7 @@
  * Folder Structure:
  * public/assets/
  * ├── ANIMATION/     ← Spine animations
+ * ├── ART/symbols/   ← Symbol textures (gems, cards, wild, multipliers)
  * ├── FONTS/         ← Font files
  * └── UI/            ← UI assets (buttons, meters, panels, popups)
  */
@@ -84,6 +85,33 @@ export const defaultManifest: AssetManifest = {
         { alias: "meter-win-frame", src: "UI/METERS/WIN/bottom_bar_ui_frame.png" },
         { alias: "meter-win-bar", src: "UI/METERS/WIN/top_bottom_bar.png" },
         { alias: "meter-total-win", src: "UI/METERS/WIN/total_win.png" },
+      ],
+    },
+
+    // Symbols - Reel symbols
+    {
+      name: "symbols",
+      assets: [
+        { alias: "gem_blue",  src: "ART/symbols/blue_tile_with_gem.png" },
+        { alias: "gem_green", src: "ART/symbols/green_tile_with_gem.png" },
+        { alias: "gem_red",   src: "ART/symbols/red_tile_with_gem.png" },
+        { alias: "card_j",    src: "ART/symbols/j_tile.png" },
+        { alias: "card_k",    src: "ART/symbols/k_tile.png" },
+        { alias: "card_q",    src: "ART/symbols/q_tile.png" },
+        { alias: "wild",      src: "ART/symbols/wild_tile_whole.png" },
+      ],
+    },
+
+    // Symbols - Multipliers (bonus feature)
+    {
+      name: "symbols-multipliers",
+      assets: [
+        { alias: "mult_1x",  src: "ART/symbols/flower_grey_1x.png" },
+        { alias: "mult_2x",  src: "ART/symbols/flower_green_2x.png" },
+        { alias: "mult_3x",  src: "ART/symbols/flower_sky_3x.png" },
+        { alias: "mult_5x",  src: "ART/symbols/flower_blue_5x.png" },
+        { alias: "mult_10x", src: "ART/symbols/flower_purple_10x.png" },
+        { alias: "mult_15x", src: "ART/symbols/flower_red_15x.png" },
       ],
     },
 
