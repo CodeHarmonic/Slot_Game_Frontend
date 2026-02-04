@@ -18,7 +18,7 @@ export class SpinButton extends Container {
       console.log("[VIEW] SpinButton - Using loaded texture for spin button");
       this.button = new Sprite(buttonTexture);
       // Scale down if needed (keep aspect ratio)
-      this.button.scale.set(0.5);
+      this.button.scale.set(0.2);
       this.button.anchor.set(0.5);
       this.addChild(this.button);
     } else {

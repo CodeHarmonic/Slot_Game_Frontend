@@ -1,48 +1,60 @@
 import { Container } from "pixi.js";
-import { ReelView } from "./reels/ReelView";
+import { ReelContainer } from "./reels/ReelContainer";
 import { SpinButton } from "./ui/SpinButton";
 import type { AssetLoader } from "../assets/AssetLoader";
+import type { GameDefinition, DerivedLayout } from "../config/GameDefinition";
 
 export class Scene extends Container {
-  private reel: ReelView;
+  private reelContainer: ReelContainer;
   private spinButton: SpinButton;
+  private def: GameDefinition;
 
-  constructor(onSpinClick: () => void, assetLoader: AssetLoader) {
+  constructor(def: GameDefinition, layout: DerivedLayout, onSpinClick: () => void, assetLoader: AssetLoader) {
     super();
-    console.log("[VIEW] Scene - Creating scene with AssetLoader");
+    this.def = def;
 
-    // --- Reel ---
-    console.log("[VIEW] Scene - Creating ReelView with AssetLoader");
-    this.reel = new ReelView(assetLoader);
-    this.reel.position.set(200, 150);
-    this.addChild(this.reel);
+    // --- Reels ---
+    this.reelContainer = new ReelContainer(def, layout, assetLoader);
+    this.reelContainer.position.set(100, 80);
+    this.addChild(this.reelContainer);
 
     // --- Spin Button ---
-    console.log("[VIEW] Scene - Creating SpinButton with AssetLoader");
     this.spinButton = new SpinButton(onSpinClick, assetLoader);
-    this.spinButton.position.set(330, 500);
+    // Center button below reels
+    this.spinButton.position.set(
+      100 + layout.totalWidth / 2,
+      80 + layout.visibleHeight + 40
+    );
     this.addChild(this.spinButton);
-
-    console.log("[VIEW] Scene - Scene creation complete");
   }
 
-  // ---- Visual APIs (called by timelines / controller) ----
-
-  startSpin() {
-    console.log("[VIEW] Scene.startSpin() - Triggering reel animation start");
-    this.reel.startSpin();
+  startSpin(): void {
+    this.reelContainer.startSpin();
   }
 
-  stopSpin(result?: any) {
-    console.log("[VIEW] Scene.stopSpin() - Stopping reel animation");
-    this.reel.stopSpin(result);
+  stopSpin(result?: any): void {
+    // Use server result or generate random fallback
+    const reelStops: string[][] = result?.reelStops ?? this.generateRandomResult();
+    this.reelContainer.stopSpin(reelStops, () => {
+      console.log("[VIEW] Scene - All reels stopped");
+    });
   }
 
-  showWin() {
-    this.reel.showWin();
+  private generateRandomResult(): string[][] {
+    return this.def.reels.map(reel => {
+      const col: string[] = [];
+      for (let row = 0; row < this.def.visibleRows; row++) {
+        col.push(reel.symbolPool[Math.floor(Math.random() * reel.symbolPool.length)]);
+      }
+      return col;
+    });
   }
 
-  update() {
-    this.reel.update();
+  showWin(): void {
+    // Will be implemented with win presentation system
+  }
+
+  update(dt: number = 1): void {
+    this.reelContainer.update(dt);
   }
 }
