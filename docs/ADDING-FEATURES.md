@@ -10,6 +10,7 @@ This guide shows how to extend the slot game framework with new features.
 4. [Adding a New Feature (Example: Jackpot)](#adding-a-new-feature-example-jackpot)
 5. [Adding UI Components](#adding-ui-components)
 6. [Common Patterns](#common-patterns)
+7. [Debug Tools (Development Only)](#debug-tools-development-only)
 
 ---
 
@@ -649,6 +650,84 @@ eventBus.on(GameEvent.JACKPOT_WON, (data) => {
   console.log(`Jackpot won: ${data.tier} - ${data.amount}`);
 });
 ```
+
+---
+
+## Debug Tools (Development Only)
+
+The framework includes a browser console debug API for testing features without waiting for random results. All debug code is **automatically stripped from production builds** via `import.meta.env.DEV` guards and esbuild `drop`.
+
+### Using the Debug Console API
+
+Open your browser DevTools console (F12) and use:
+
+```js
+// Force a 3-of-a-kind win on the middle payline (index 0)
+debug.win("gem_red")
+
+// Force a win on a specific payline (index 3 = top row)
+debug.win("gem_red", 3)
+
+// Force a win with a specific multiplier
+debug.win("gem_red", 0, "mult_5x")
+
+// Force a completely custom reel grid (4 reels x 3 rows)
+debug.result([
+  ["gem_red", "gem_red", "gem_red"],   // reel 0: top, mid, bot
+  ["gem_red", "gem_red", "gem_red"],   // reel 1
+  ["gem_red", "gem_red", "gem_red"],   // reel 2
+  ["mult_5x", "mult_2x", "mult_3x"],  // reel 3 (multiplier)
+])
+
+// Normal spin (no override)
+debug.spin()
+
+// Print all available symbol IDs
+debug.symbols()
+
+// Print all payline patterns
+debug.paylines()
+```
+
+### How It Works
+
+1. `debug.win()` / `debug.result()` sets a **one-shot** forced result in `DebugHelper`
+2. Auto-triggers a spin via `gameController.spin()`
+3. When the server responds, `SocketService` intercepts the result and replaces `reelStops` with the forced grid
+4. The rest of the flow (reel stop, win evaluation, animation) runs normally
+5. The forced result is **consumed after one spin** — next spin is normal
+
+### Key Files
+
+| File | Role |
+|------|------|
+| `src/debug/DebugHelper.ts` | Builds forced grids, stores one-shot result |
+| `src/services/SocketService.ts` | Intercepts server result and applies override |
+| `src/main.ts` | Exposes `window.debug` API (inside `import.meta.env.DEV` guard) |
+| `vite.config.ts` | Strips `console.*` and `debugger` from production builds |
+
+### Adding Debug Commands for New Features
+
+When adding a new feature, extend the debug API in `main.ts`:
+
+```typescript
+if (import.meta.env.DEV) {
+  (window as any).debug = {
+    // ... existing commands
+    yourFeature: () => {
+      // Trigger your feature for testing
+    },
+  };
+}
+```
+
+### Production Safety
+
+| Guard | What it does |
+|-------|-------------|
+| `import.meta.env.DEV` | Wraps debug code — tree-shaken to nothing in production |
+| `esbuild.drop: ["console"]` | Removes all `console.log/warn/error` from production bundle |
+| One-shot pattern | Forced results auto-clear, preventing accidental leaks |
 
 ---
 
