@@ -1,193 +1,237 @@
 # Slot Game Framework
 
-A production-ready slot game framework built with PixiJS v7, TypeScript, and WebSocket integration.
+A config-driven PixiJS v7 slot game framework built with TypeScript.
+
+## Quick Start
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Type check
+npm run typecheck
+```
 
 ## Tech Stack
 
-| Technology | Version | Purpose |
-|------------|---------|---------|
-| PixiJS | 7.4.3 | 2D WebGL rendering engine |
-| pixi-spine | 4.0.0 | Spine animation support |
-| TypeScript | 5.7.3 | Type-safe development |
-| Vite | 6.2.0 | Fast build tool and dev server |
-| Socket.IO Client | 4.8.3 | Real-time backend communication |
-
-## Architecture
-
-### Core Pattern: MVC + Event-Driven + State Machine
-
-```
-User Input → Controller → State Machine → Events → Timeline → Animation
-     ↑                                                              ↓
-     └──────────────────── View Updates ←───────────────────────────┘
-```
-
-### Key Components
-
-| Component | Purpose |
-|-----------|---------|
-| **GameStateMachine** | Controls game state transitions (IDLE → SPINNING → RESULT) |
-| **EventBus** | Decoupled event-driven communication |
-| **TimelineManager** | Animation orchestration with GSAP-like API |
-| **SocketService** | WebSocket backend integration |
-| **AssetLoader** | Bundle-based asset management |
-| **SpineView** | Spine animation wrapper |
+| Technology | Purpose |
+|------------|---------|
+| PixiJS 7.x | 2D WebGL rendering |
+| TypeScript | Type-safe development |
+| Vite | Fast build tool and dev server |
+| Socket.IO | Real-time backend communication |
 
 ## Project Structure
 
 ```
-slot-archiv1/
-├── src/
-│   ├── core/                 # Core systems
-│   │   ├── EventBus.ts
-│   │   ├── GameStateMachine.ts
-│   │   ├── TimelineManager.ts
-│   │   └── timelines/
-│   ├── controller/           # MVC Controller
-│   │   └── GameController.ts
-│   ├── model/                # Game state and data
-│   │   └── GameStateModel.ts
-│   ├── view/                 # PixiJS visual components
-│   │   ├── Scene.ts
-│   │   ├── animations/
-│   │   │   └── SpineView.ts
-│   │   ├── reels/
-│   │   │   └── ReelView.ts
-│   │   └── ui/
-│   │       ├── SpinButton.ts
-│   │       └── LoadingScreen.ts
-│   ├── services/             # Backend communication
-│   │   └── SocketService.ts
-│   └── assets/               # Asset management
-│       ├── AssetManifest.ts
-│       └── AssetLoader.ts
-├── public/
-│   └── assets/               # Game assets
-│       ├── ANIMATION/        # Spine animations
-│       ├── FONTS/            # Font files
-│       └── UI/               # UI textures
-└── docs/
+src/
+  main.ts                   # Composition root (wires everything together)
+
+  config/
+    GameDefinition.ts       # Game config types & layout derivation
+
+  games/
+    fortune-gems.ts         # Example game definition (copy this for new games)
+
+  core/
+    EventBus.ts             # Pub/sub event system
+    GameStateMachine.ts     # IDLE -> SPINNING -> RESULT -> IDLE (single source of truth)
+    TimelineManager.ts      # Animation sequencing
+    GameServices.ts         # Dependency grouping interfaces
+    WinEvaluator.ts         # Client-side win calculation
+    types.ts                # Shared enums and types
+    features/
+      BaseFeature.ts        # Feature interface
+      FeatureRegistry.ts    # Feature management
+    timelines/
+      SpinTimeline.ts       # Spin animation timeline
+
+  controller/
+    GameController.ts       # Main game flow controller
+
+  features/                 # Game features (self-contained)
+    ExtraBetFeature.ts      # Extra Bet mode (+50% cost, 2x+ multiplier)
+    AutoSpinFeature.ts      # Auto-spin with stop conditions
+
+  model/
+    GameStateModel.ts       # Bet, balance (reads state from StateMachine)
+    PlayerModel.ts          # Player data (balance, wins)
+    SpinResultModel.ts      # Server response data
+
+  view/
+    Scene.ts                # View root, contains reels
+    reels/
+      ReelContainer.ts      # Manages all reels
+      Reel.ts               # Single reel column
+      SymbolView.ts         # Individual symbol display
+      WinLineOverlay.ts     # Win line graphics
+    ui/
+      HUD.ts                # Player info & controls
+      SpinButton.ts         # Spin button component
+      AutoSpinPanel.ts      # Auto-spin config popup
+      MultiplierOverlay.ts  # Multiplier display
+      LoadingScreen.ts      # Initial loading UI
+
+  services/
+    SocketService.ts        # WebSocket communication
+
+  assets/
+    AssetLoader.ts          # Bundle-based asset loading
+    AssetManifest.ts        # Asset bundle definitions
+
+docs/
+  ARCHITECTURE.md           # Detailed architecture guide
+  ADDING-FEATURES.md        # How to add new features
 ```
 
-## Getting Started
+## Architecture Overview
 
-### Prerequisites
+The framework uses **MVC + Event-Driven + State Machine + Feature Registry** patterns:
 
-- Node.js 18+
-- npm or yarn
-
-### Install Dependencies
-
-```bash
-npm install
+```
+┌─────────────────────────────────────────────────────────┐
+│                      main.ts                             │
+│              (Composition Root - wiring only)            │
+└───────────────────────────┬─────────────────────────────┘
+                            │ creates & wires
+    ┌───────────────────────┼───────────────────────┐
+    ▼                       ▼                       ▼
+┌────────────┐    ┌─────────────────┐    ┌──────────────┐
+│ Controller │    │ FeatureRegistry │    │    Views     │
+│────────────│    │─────────────────│    │──────────────│
+│ GameController│  │ ExtraBetFeature │    │ Scene        │
+│            │    │ AutoSpinFeature │    │ └─ ReelContainer│
+│            │    │ (future: Jackpot)│   │ HUD          │
+└────────────┘    └─────────────────┘    └──────────────┘
+       │                   │                    │
+       │          ┌────────┴────────┐           │
+       │          ▼                 ▼           │
+       │    ┌───────────┐    ┌───────────┐      │
+       └───►│   Models  │    │StateMachine│◄────┘
+            │───────────│    │(single src)│
+            │ PlayerModel│    └───────────┘
+            │ GameStateModel│
+            └───────────┘
 ```
 
-### Run Development Server
+### Key Patterns
+
+| Pattern | Where Used | Why |
+|---------|------------|-----|
+| Config-Driven | `GameDefinition` | Games defined by data, not code |
+| Feature Registry | `FeatureRegistry` | Self-contained, extensible features |
+| Single Source of Truth | `GameStateMachine` | No duplicate state |
+| Constructor Injection | `GameServices` | Explicit dependencies, easy testing |
+| Event-Driven | `EventBus` | Decoupled communication |
+| Dirty-Checking | `HUD.update()` | Only re-render when values change |
+
+## Creating a New Game
+
+1. **Copy the example**: `src/games/fortune-gems.ts` -> `src/games/your-game.ts`
+
+2. **Modify the `GameDefinition`**:
+   ```typescript
+   export const yourGameDef: GameDefinition = {
+     name: "Your Game",
+     gameType: "payline",
+     reelCount: 5,           // Number of reels
+     visibleRows: 3,         // Visible symbol rows
+     symbolWidth: 120,
+     symbolHeight: 100,
+     reelSpacing: 10,
+
+     // Define your symbols
+     symbols: {
+       wild: { id: "wild", assetKey: "wild", type: "special" },
+       // ... more symbols
+     },
+
+     // Define reel strips
+     reels: [
+       { symbolPool: ["sym1", "sym2"], strip: [...] },
+       // ... more reels
+     ],
+
+     // Define pay lines
+     payLines: [
+       [1, 1, 1, 1, 1],  // middle row
+       // ... more lines
+     ],
+
+     // Define payouts
+     paytable: {
+       sym1: 100,
+       // ...
+     },
+   };
+   ```
+
+3. **Update `main.ts`** to import your game definition
+
+## Game Flow
+
+```
+IDLE ──spin()──> SPINNING ──result──> RESULT ──reset()──> IDLE
+  │                                      │
+  │                                      ├─ Show win animation
+  │                                      └─ Update balance
+  │
+  └─ Player can: change bet, toggle extra bet, start auto-spin
+```
+
+## Key Files for Junior Devs
+
+| File | What It Does |
+|------|--------------|
+| [fortune-gems.ts](src/games/fortune-gems.ts) | Example game config - copy this |
+| [GameDefinition.ts](src/config/GameDefinition.ts) | Types for game configuration |
+| [main.ts](src/main.ts) | How everything is wired together |
+| [GameController.ts](src/controller/GameController.ts) | Main game logic |
+| [Scene.ts](src/view/Scene.ts) | Main visual container |
+
+## Documentation
+
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** - Deep dive into system design
+- **[docs/ADDING-FEATURES.md](docs/ADDING-FEATURES.md)** - How to extend the framework
+
+## Backend Server
+
+The game expects a backend at `http://localhost:3001`. Start with:
 
 ```bash
+cd ../slot-be
 npm run dev
 ```
 
-Open http://localhost:8080 (or 8081 if 8080 is in use)
+## Current Features
 
-### Build for Production
+- [x] Config-driven game definitions
+- [x] State machine game flow (single source of truth)
+- [x] Feature Registry for extensible features
+- [x] WebSocket server integration
+- [x] Reel spin animations
+- [x] Win line highlighting
+- [x] Client-side win evaluation (fallback)
+- [x] Extra Bet feature (via FeatureRegistry)
+- [x] Auto-spin with stop conditions (via FeatureRegistry)
+- [x] Bundle-based asset loading
 
-```bash
-npm run build
-```
+## Planned Features
 
-### Run Backend Server (Optional)
-
-```bash
-cd server && npm run dev
-```
-
-## Asset Management
-
-Based on **PixiJS Open Games** patterns with bundle-based loading.
-
-### Key Features
-
-- **Bundle Organization** - Assets grouped by context (ui-buttons, ui-meters, spine-entry)
-- **Progressive Loading** - Load critical assets first, lazy-load features
-- **Spine Support** - Spine animations via pixi-spine
-- **Memory Management** - Load/unload bundles as needed
-- **Font Handling** - Web fonts and Bitmap fonts support
-
-### Quick Example
-
-```typescript
-// Initialize and load assets
-const assetLoader = new AssetLoader(defaultManifest);
-await assetLoader.init();
-await assetLoader.loadBundles(["ui-buttons-spin", "ui-meters"]);
-
-// Use loaded assets
-const texture = assetLoader.getAsset<Texture>("btn-spin-normal");
-const sprite = new Sprite(texture);
-
-// Background load additional assets
-assetLoader.backgroundLoadBundle("ui-popups-bonus");
-```
-
-### Documentation
-
-- [ASSET_MANAGEMENT.md](ASSET_MANAGEMENT.md) - Complete asset system guide
-- [WEBSOCKET_INTEGRATION.md](WEBSOCKET_INTEGRATION.md) - Backend integration
-
-## Creating New Games
-
-Junior developers can create new slot games by:
-
-1. **Add assets** to `public/assets/[game-name]/`
-2. **Create manifest** in `src/assets/manifests/GameManifest.ts`
-3. **Update main.ts** to use new manifest
-4. **Customize** symbols, backgrounds, animations
-
-### Example Theme Manifest
-
-```typescript
-export const pirateGameManifest: AssetManifest = {
-  bundles: [
-    {
-      name: "game-core",
-      assets: [
-        { alias: "symbol-0", src: "pirate/symbols/treasure.png" },
-        { alias: "btn-spin-normal", src: "pirate/ui/spin.png" },
-      ],
-    },
-  ],
-};
-```
-
-## Current Implementation Status
-
-### Completed
-
-- [x] MVC architecture with event-driven communication
-- [x] State machine (IDLE, SPINNING, RESULT states)
-- [x] WebSocket integration with Socket.IO
-- [x] Bundle-based asset loading system
-- [x] Spine animation support (pixi-spine)
-- [x] Loading screen with progress
-- [x] SpinButton with texture states
-- [x] Background asset loading
-
-### Remaining Work
-
-- [ ] Symbol assets and spritesheet support
-- [ ] Bitmap font implementation
-- [ ] Audio system integration
-- [ ] Retry logic for network failures
-- [ ] Resolution variants (@2x/@3x)
-- [ ] AssetPack production optimization
-
-See [ASSET_MANAGEMENT.md#remaining-work-items](ASSET_MANAGEMENT.md#remaining-work-items) for details.
+- [ ] Audio system
+- [ ] Responsive resizer
+- [ ] Free spins bonus (add as Feature)
+- [ ] Jackpot feature (add as Feature)
+- [ ] Spine animation support
 
 ## Resources
 
 - [PixiJS Documentation](https://pixijs.com/)
 - [PixiJS Open Games](https://github.com/pixijs/open-games)
-- [pixi-spine](https://github.com/pixijs/spine)
-- [PixiJS AssetPack](https://pixijs.io/assetpack/)
 - [Socket.IO Client](https://socket.io/docs/v4/client-api/)

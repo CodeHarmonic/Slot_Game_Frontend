@@ -13,6 +13,7 @@ export class SymbolView extends Container {
   private assetLoader: AssetLoader;
   private symbolWidth: number;
   private symbolHeight: number;
+  private highlightBorder: Graphics | null = null;
 
   constructor(assetLoader: AssetLoader, symbolWidth: number, symbolHeight: number) {
     super();
@@ -44,6 +45,29 @@ export class SymbolView extends Container {
 
   getSymbolId(): string {
     return this.symbolId;
+  }
+
+  highlight(): void {
+    this.alpha = 1;
+    if (!this.highlightBorder) {
+      this.highlightBorder = new Graphics()
+        .lineStyle(3, 0xffd700)
+        .drawRoundedRect(1, 1, this.symbolWidth - 2, this.symbolHeight - 2, 6);
+      this.addChild(this.highlightBorder);
+    }
+  }
+
+  dim(): void {
+    this.alpha = 0.3;
+  }
+
+  resetEffects(): void {
+    this.alpha = 1;
+    if (this.highlightBorder) {
+      this.removeChild(this.highlightBorder);
+      this.highlightBorder.destroy();
+      this.highlightBorder = null;
+    }
   }
 
   private showPlaceholder(symbolId: string): void {

@@ -1,6 +1,7 @@
 import { Container, Graphics } from "pixi.js";
 import { Reel } from "./Reel";
 import { ReelConfig } from "./ReelConfig";
+import { WinLineOverlay } from "./WinLineOverlay";
 import type { AssetLoader } from "../../assets/AssetLoader";
 import type { GameDefinition, DerivedLayout, ReelLayout } from "../../config/GameDefinition";
 
@@ -23,6 +24,7 @@ export class ReelContainer extends Container {
   private stopQueue: number[] = []; // reel indices to stop
   private stopTimer: ReturnType<typeof setTimeout> | null = null;
   private onAllStopped: (() => void) | null = null;
+  private winLineOverlay: WinLineOverlay;
 
   constructor(def: GameDefinition, layout: DerivedLayout, assetLoader: AssetLoader) {
     super();
@@ -31,6 +33,14 @@ export class ReelContainer extends Container {
     this.assetLoader = assetLoader;
     this.createReels();
     this.addBackground();
+
+    // Win line overlay sits on top of reels
+    this.winLineOverlay = new WinLineOverlay(
+      layout,
+      def.symbolWidth,
+      def.symbolHeight
+    );
+    this.addChild(this.winLineOverlay);
   }
 
   private createReels(): void {
@@ -101,19 +111,154 @@ export class ReelContainer extends Container {
    * Get current visible symbol IDs for each reel.
    */
   getVisibleSymbols(): string[][] {
-    // This would need to be implemented based on current reel state
-    // For now, return empty
-    return [];
+    return this.reels.map(reel => {
+      const col: string[] = [];
+      for (let r = 0; r < this.def.visibleRows; r++) {
+        col.push(reel.getVisibleSymbol(r)?.getSymbolId() ?? "");
+      }
+      return col;
+    });
+  }
+
+  /**
+   * Get visible symbol IDs for a specific reel.
+   */
+  getReelSymbols(reelIndex: number): string[] {
+    const reel = this.reels[reelIndex];
+    if (!reel) return [];
+
+    const symbols: string[] = [];
+    for (let r = 0; r < this.def.visibleRows; r++) {
+      symbols.push(reel.getVisibleSymbol(r)?.getSymbolId() ?? "");
+    }
+    return symbols;
+  }
+
+  /**
+   * Set visible symbols for a specific reel directly.
+   */
+  setReelSymbols(reelIndex: number, symbols: string[]): void {
+    this.reels[reelIndex]?.setSymbols(symbols);
+  }
+
+  /** Highlight specific grid positions */
+  highlightPositions(positions: { reel: number; row: number }[]): void {
+    for (const { reel, row } of positions) {
+      this.reels[reel]?.getVisibleSymbol(row)?.highlight();
+    }
+  }
+
+  /** Dim all visible symbols */
+  dimAll(): void {
+    for (const reel of this.reels) {
+      for (let r = 0; r < this.def.visibleRows; r++) {
+        reel.getVisibleSymbol(r)?.dim();
+      }
+    }
+  }
+
+  /** Reset all visual effects */
+  resetEffects(): void {
+    for (const reel of this.reels) {
+      for (let r = 0; r < this.def.visibleRows; r++) {
+        reel.getVisibleSymbol(r)?.resetEffects();
+      }
+    }
+    this.winLineOverlay.clear();
+  }
+
+  /** Show a win line across the reels */
+  showWinLine(payLine: number[], lineId: number): void {
+    const reelCount = this.def.multiplier ? this.def.multiplier.reelIndex : this.def.reelCount;
+    this.winLineOverlay.showLine(payLine, lineId, reelCount);
+  }
+
+  /** Clear win line overlay */
+  clearWinLine(): void {
+    this.winLineOverlay.clear();
   }
 
   isSpinning(): boolean {
     return this.reels.some((reel) => !reel.isIdle());
   }
 
+  /**
+   * Force all reels to stop immediately.
+   * Used when user clicks STOP button during spinning.
+   * Applies pending result if available, then snaps all reels to final position.
+   */
+  forceStopAll(): void {
+    // Clear any pending stop timer
+    this.clearStopTimer();
+
+    // Apply pending result to any reels that haven't received it yet
+    if (this.pendingResult) {
+      for (let i = 0; i < this.reels.length; i++) {
+        if (!this.reels[i].isIdle()) {
+          // Give the reel its target symbols if not already set
+          this.reels[i].requestStop(this.pendingResult[i] ?? []);
+        }
+      }
+    }
+
+    // Force stop all reels immediately
+    for (const reel of this.reels) {
+      reel.forceStop();
+    }
+
+    // Clear pending and trigger callback
+    this.pendingResult = null;
+    this.stopQueue = [];
+
+    if (this.onAllStopped) {
+      this.onAllStopped();
+      this.onAllStopped = null;
+    }
+  }
+
+  /**
+   * Update multiplier reel to exclude specific symbols (e.g., 1x when Extra Bet ON).
+   * Replaces any excluded symbols with a random valid symbol from the allowed pool.
+   * @param reelIndex - Which reel to update (typically the multiplier reel)
+   * @param allowedPool - Valid symbols to display (excludes 1x when Extra Bet is ON)
+   */
+  updateReelSymbols(reelIndex: number, allowedPool: string[]): void {
+    const reel = this.reels[reelIndex];
+    if (!reel || allowedPool.length === 0) return;
+
+    // Get current visible symbols and replace any not in allowedPool
+    const currentSymbols: string[] = [];
+    for (let r = 0; r < this.def.visibleRows; r++) {
+      const symbol = reel.getVisibleSymbol(r);
+      const symbolId = symbol?.getSymbolId() ?? "";
+
+      if (allowedPool.includes(symbolId)) {
+        currentSymbols.push(symbolId);
+      } else {
+        // Replace with random from allowed pool
+        const replacement = allowedPool[Math.floor(Math.random() * allowedPool.length)];
+        currentSymbols.push(replacement);
+      }
+    }
+
+    // Apply updated symbols
+    reel.setSymbols(currentSymbols);
+  }
+
+  /**
+   * Update a reel's symbol pool used during spin animation.
+   * @param reelIndex - Which reel to update
+   * @param pool - New symbol pool for random symbol generation during spin
+   */
+  setReelSymbolPool(reelIndex: number, pool: string[]): void {
+    this.reels[reelIndex]?.setSymbolPool(pool);
+  }
+
   update(dt: number): void {
     for (const reel of this.reels) {
       reel.update(dt);
     }
+    this.winLineOverlay.update(dt);
 
     // Check if all reels stopped after a stop was requested
     if (this.pendingResult && this.stopQueue.length === 0) {

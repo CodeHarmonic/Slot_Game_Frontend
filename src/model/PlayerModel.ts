@@ -43,6 +43,14 @@ export class PlayerModel {
         this._lastWin = 0;
     }
 
+    /**
+     * Deduct a specific amount from balance (used for Extra Bet effective cost)
+     */
+    deductAmount(amount: number) {
+        this._balance -= amount;
+        this._lastWin = 0;
+    }
+
     applyWin(amount: number) {
         this._lastWin = amount;
         this._balance += amount;

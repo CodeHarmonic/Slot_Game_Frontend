@@ -97,12 +97,41 @@ export class Reel extends Container {
     this.state = ReelState.STOPPING;
   }
 
+  /**
+   * Force immediate stop - skip animation and snap to target.
+   * Used when user clicks STOP button during spinning.
+   */
+  forceStop(): void {
+    if (this.state === ReelState.IDLE) return;
+
+    // If we have target symbols, apply them
+    if (this.targetSymbols) {
+      for (let i = 0; i < this.layout.visibleRows; i++) {
+        const symbolIndex = i + ReelConfig.BUFFER_SYMBOLS;
+        if (symbolIndex < this.symbols.length && i < this.targetSymbols.length) {
+          this.symbols[symbolIndex].setSymbol(this.targetSymbols[i]);
+        }
+      }
+      this.randomizeBuffers();
+    }
+
+    // Snap to grid and go to IDLE immediately (skip bounce)
+    this.snapToGrid();
+    this.speed = 0;
+    this.state = ReelState.IDLE;
+  }
+
   getState(): ReelState {
     return this.state;
   }
 
   isIdle(): boolean {
     return this.state === ReelState.IDLE;
+  }
+
+  getVisibleSymbol(row: number): SymbolView | null {
+    const idx = row + ReelConfig.BUFFER_SYMBOLS;
+    return idx < this.symbols.length ? this.symbols[idx] : null;
   }
 
   /**
@@ -116,6 +145,14 @@ export class Reel extends Container {
         this.symbols[symbolIndex].setSymbol(symbolIds[i]);
       }
     }
+  }
+
+  /**
+   * Update the symbol pool used during spin animation.
+   * Used when Extra Bet is toggled to exclude 1x from multiplier reel.
+   */
+  setSymbolPool(pool: string[]): void {
+    this.symbolPool = pool;
   }
 
   // ---- Frame Update ----
@@ -230,11 +267,12 @@ export class Reel extends Container {
   }
 
   private snapToGrid(): void {
-    // Sort symbols by Y position
-    const sorted = [...this.symbols].sort((a, b) => a.y - b.y);
-
-    for (let i = 0; i < sorted.length; i++) {
-      sorted[i].y = (i - ReelConfig.BUFFER_SYMBOLS) * this.layout.symbolHeight;
+    // Position each symbol at its grid slot based on array index
+    // symbols[0..1] = top buffers (y < 0)
+    // symbols[2..4] = visible rows (y = 0, symbolHeight, 2*symbolHeight)
+    // symbols[5..6] = bottom buffers (y > visibleHeight)
+    for (let i = 0; i < this.symbols.length; i++) {
+      this.symbols[i].y = (i - ReelConfig.BUFFER_SYMBOLS) * this.layout.symbolHeight;
     }
 
     this.strip.y = 0;

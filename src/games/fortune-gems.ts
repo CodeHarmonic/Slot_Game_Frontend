@@ -109,8 +109,14 @@ export const fortuneGemsDef: GameDefinition = {
     },
   },
 
+  // Extra Bet mode: +50% cost, guaranteed 2x+ multiplier
+  extraBet: {
+    costMultiplier: 1.5,
+    multiplierPool: ["mult_2x", "mult_3x", "mult_5x", "mult_10x", "mult_15x"],
+  },
+
   // Asset bundles
-  coreBundles: ["symbols", "symbols-multipliers", "ui-buttons-spin", "ui-meters"],
+  coreBundles: ["symbols", "symbols-multipliers", "ui-buttons-spin", "ui-buttons-bet", "ui-meters"],
   backgroundBundles: ["ui-panels-settings", "ui-popups-bonus", "ui-popups-errors"],
   manifest: defaultManifest,
 };

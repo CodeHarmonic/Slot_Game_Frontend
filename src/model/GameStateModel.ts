@@ -1,108 +1,128 @@
 import { GameState } from "../core/types";
+import type { GameStateMachine } from "../core/GameStateMachine";
 
 /**
  * GameStateModel
  * ----------------
- * Holds PURE game data & rules.
+ * Holds game data & rules.
+ *
+ * State is delegated to GameStateMachine (single source of truth).
+ * This model holds bet, balance, and result data.
+ *
  * No events, no state transitions, no Pixi, no timelines.
  */
 
 export class GameStateModel {
-    /** Game Phase */
-    private _state : GameState = GameState.IDLE;
+  // Reference to state machine (set via setStateMachine)
+  private stateMachine: GameStateMachine | null = null;
 
-    /** Mode flags */
-    private _isAutoSpin = false;
-    private _isFreeSpin = false;
-    private _isBonusActive = false;
+  /** Mode flags */
+  private _isAutoSpin = false;
+  private _isFreeSpin = false;
+  private _isBonusActive = false;
 
-    private _balance : number = 1000;
-    private _bet : number = 10;
-    
-    private _lastResult : any = null;
-    private _totalWin : number = 0;
+  private _balance: number = 1000;
+  private _bet: number = 10;
 
-    /** Getters */
-    get state() : GameState {
-        return this._state;
-    }
+  private _lastResult: any = null;
+  private _totalWin: number = 0;
 
-    get isAutoSpin(): boolean {
-        return this._isAutoSpin;
-    }
+  /**
+   * Set reference to state machine.
+   * Must be called before using state-related methods.
+   */
+  setStateMachine(stateMachine: GameStateMachine): void {
+    this.stateMachine = stateMachine;
+  }
 
-    get isFreeSpin(): boolean {
-        return this._isFreeSpin;
-    }
+  /** Getters */
 
-    get isBonusActive(): boolean {
-        return this._isBonusActive;
-    }
+  /**
+   * Get current game state from StateMachine (single source of truth)
+   */
+  get state(): GameState {
+    return this.stateMachine?.getState() ?? GameState.IDLE;
+  }
 
-    get balance() : number {
-        return this._balance;
-    }
+  get isAutoSpin(): boolean {
+    return this._isAutoSpin;
+  }
 
-    get bet(): number{
-        return this._bet;
-    }
+  get isFreeSpin(): boolean {
+    return this._isFreeSpin;
+  }
 
-    get lastResult() : any {
-        return this._lastResult;
-    }
+  get isBonusActive(): boolean {
+    return this._isBonusActive;
+  }
 
-    get totalWin() : number {
-        return this._totalWin;
-    }
+  get balance(): number {
+    return this._balance;
+  }
 
-    /** Setters ( Controller uses these) */
+  get bet(): number {
+    return this._bet;
+  }
 
-    setState(state: GameState){
-        console.log(`[MODEL] GameStateModel.setState() - Updating state from ${this._state} to ${state}`);
-        this._state = state;
-    }
+  get lastResult(): any {
+    return this._lastResult;
+  }
 
-    setAutoSpin(value: boolean) {
-        this._isAutoSpin = value;
-    }
+  get totalWin(): number {
+    return this._totalWin;
+  }
 
-    setFreeSpin(value: boolean) {
-        this._isFreeSpin = value;
-    }
+  /** Setters */
 
-    setBonusActive(value: boolean) {
-        this._isBonusActive = value;
-    }
+  setAutoSpin(value: boolean): void {
+    this._isAutoSpin = value;
+  }
 
-    /** Rules / Guards */
-    canSpin(): boolean {
-        const canSpin = this._state === GameState.IDLE && this._balance >= this._bet;
-        console.log(`[MODEL] GameStateModel.canSpin() - Validation check: ${canSpin} (state: ${this._state}, balance: ${this._balance}, bet: ${this._bet})`);
-        return canSpin;
-    }
+  setFreeSpin(value: boolean): void {
+    this._isFreeSpin = value;
+  }
 
-    canEnterBonus(): boolean {
-        return this._state === GameState.RESULT;
-    }
+  setBonusActive(value: boolean): void {
+    this._isBonusActive = value;
+  }
 
-    resetRoundFlags() {
-        this._isFreeSpin = false;
-        this._isBonusActive = false;
-    }
-    deductBet(){
-        const previousBalance = this._balance;
-        this._balance -= this._bet;
-        console.log(`[MODEL] GameStateModel.deductBet() - Deducted ${this._bet} from balance: ${previousBalance} → ${this._balance}`);
-    }
+  setBet(bet: number): void {
+    if (this.state !== GameState.IDLE) return;
+    this._bet = bet;
+  }
 
-    applyResult(result : any){
-        this._lastResult = result;
-        this._totalWin = result?.totalWin ?? 0;
-        this._balance += this._totalWin;
-    }
+  /** Rules / Guards */
 
-    resetRound(){
-        this._lastResult = null;
-        this._totalWin = 0;
-    }
+  canSpin(): boolean {
+    const currentState = this.state;
+    const canSpin = currentState === GameState.IDLE && this._balance >= this._bet;
+    console.log(`[MODEL] GameStateModel.canSpin() - ${canSpin} (state: ${currentState}, balance: ${this._balance}, bet: ${this._bet})`);
+    return canSpin;
+  }
+
+  canEnterBonus(): boolean {
+    return this.state === GameState.RESULT;
+  }
+
+  resetRoundFlags(): void {
+    this._isFreeSpin = false;
+    this._isBonusActive = false;
+  }
+
+  deductBet(): void {
+    const previousBalance = this._balance;
+    this._balance -= this._bet;
+    console.log(`[MODEL] GameStateModel.deductBet() - Deducted ${this._bet}: ${previousBalance} → ${this._balance}`);
+  }
+
+  applyResult(result: any): void {
+    this._lastResult = result;
+    this._totalWin = result?.totalWin ?? 0;
+    this._balance += this._totalWin;
+  }
+
+  resetRound(): void {
+    this._lastResult = null;
+    this._totalWin = 0;
+  }
 }

@@ -62,6 +62,12 @@ export interface GameDefinition {
     values: Record<string, number>;
   };
 
+  // Extra Bet mode (optional — bonus betting mode)
+  extraBet?: {
+    costMultiplier: number;           // e.g., 1.5 = +50% cost
+    multiplierPool: string[];         // Symbols available in Extra Bet mode (no 1x)
+  };
+
   // Asset loading
   coreBundles: string[];
   backgroundBundles?: string[];

@@ -75,15 +75,17 @@ export class SocketService {
 
   /**
    * Send spin request to server
+   * @param bet - Base bet amount
+   * @param extraBet - Extra Bet mode enabled
    */
-  requestSpin(bet: number): void {
+  requestSpin(bet: number, extraBet: boolean = false): void {
     if (!this.isConnected || !this.socket) {
       console.error(`[SOCKET] Cannot request spin - not connected to server`);
       return;
     }
 
-    console.log(`[SOCKET] Sending spin request to server with bet: ${bet}`);
-    this.socket.emit("spin", { bet });
+    console.log(`[SOCKET] Sending spin request to server with bet: ${bet}, extraBet: ${extraBet}`);
+    this.socket.emit("spin", { bet, extraBet });
   }
 
   /**
