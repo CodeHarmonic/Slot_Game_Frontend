@@ -116,7 +116,7 @@ export const fortuneGemsDef: GameDefinition = {
   },
 
   // Asset bundles
-  coreBundles: ["symbols", "symbols-multipliers", "ui-buttons-spin", "ui-buttons-bet", "ui-meters"],
+  coreBundles: ["symbols", "symbols-multipliers", "ui-buttons-spin", "ui-buttons-bet", "ui-meters", "spine-symbol"],
   backgroundBundles: ["ui-panels-settings", "ui-popups-bonus", "ui-popups-errors"],
   manifest: defaultManifest,
 };

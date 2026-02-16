@@ -2,6 +2,7 @@ import { Container, Graphics } from "pixi.js";
 import { Reel } from "./Reel";
 import { ReelConfig } from "./ReelConfig";
 import { WinLineOverlay } from "./WinLineOverlay";
+import { SymbolAnimator } from "./SymbolAnimator";
 import type { AssetLoader } from "../../assets/AssetLoader";
 import type { GameDefinition, DerivedLayout, ReelLayout } from "../../config/GameDefinition";
 
@@ -25,12 +26,14 @@ export class ReelContainer extends Container {
   private stopTimer: ReturnType<typeof setTimeout> | null = null;
   private onAllStopped: (() => void) | null = null;
   private winLineOverlay: WinLineOverlay;
+  private symbolAnimator: SymbolAnimator;
 
   constructor(def: GameDefinition, layout: DerivedLayout, assetLoader: AssetLoader) {
     super();
     this.def = def;
     this.layout = layout;
     this.assetLoader = assetLoader;
+    this.symbolAnimator = new SymbolAnimator(assetLoader);
     this.createReels();
     this.addBackground();
 
@@ -141,10 +144,21 @@ export class ReelContainer extends Container {
     this.reels[reelIndex]?.setSymbols(symbols);
   }
 
-  /** Highlight specific grid positions */
+  /** Highlight specific grid positions and play win animations */
   highlightPositions(positions: { reel: number; row: number }[]): void {
     for (const { reel, row } of positions) {
-      this.reels[reel]?.getVisibleSymbol(row)?.highlight();
+      const symbol = this.reels[reel]?.getVisibleSymbol(row);
+      if (!symbol) continue;
+      symbol.highlight();
+
+      // Play Spine win animation if available for this symbol
+      const symbolId = symbol.getSymbolId();
+      this.symbolAnimator.playWin(
+        symbolId,
+        symbol,
+        this.def.symbolWidth,
+        this.def.symbolHeight,
+      );
     }
   }
 
@@ -157,8 +171,9 @@ export class ReelContainer extends Container {
     }
   }
 
-  /** Reset all visual effects */
+  /** Reset all visual effects and stop win animations */
   resetEffects(): void {
+    this.symbolAnimator.stopAll();
     for (const reel of this.reels) {
       for (let r = 0; r < this.def.visibleRows; r++) {
         reel.getVisibleSymbol(r)?.resetEffects();

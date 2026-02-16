@@ -130,6 +130,14 @@ export const defaultManifest: AssetManifest = {
     // LAZY LOAD - Load in background or on trigger
     // ============================================
 
+    // Spine Animations - Symbol (win glow effects)
+    {
+      name: "spine-symbol",
+      assets: [
+        { alias: "spine-symbol", src: "ANIMATION/Symbol/symbol.json" },
+      ],
+    },
+
     // Spine Animations - Entry
     {
       name: "spine-entry",

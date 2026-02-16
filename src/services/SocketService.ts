@@ -1,7 +1,6 @@
 import { io, Socket } from "socket.io-client";
 import { EventBus } from "../core/EventBus";
 import { GameEvent } from "../core/types";
-
 /**
  * SocketService
  * ----------------
@@ -63,6 +62,7 @@ export class SocketService {
     // Spin result from server
     this.socket.on("spinResult", (data) => {
       console.log(`[SOCKET] Received spinResult from server:`, data);
+
       // Emit internal event that controller/timeline listens to
       this.eventBus.emit(GameEvent.RESULT_RECEIVED, data);
     });
