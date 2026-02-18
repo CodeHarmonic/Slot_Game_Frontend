@@ -24,6 +24,7 @@ export const fortuneGemsDef: GameDefinition = {
     gem_blue:  { id: "gem_blue",  assetKey: "gem_blue",  type: "high",    displayName: "Blue Gem" },
     gem_green: { id: "gem_green", assetKey: "gem_green", type: "high",    displayName: "Green Gem" },
     gem_red:   { id: "gem_red",   assetKey: "gem_red",   type: "high",    displayName: "Red Gem" },
+    card_a:    { id: "card_a",    assetKey: "card_a",    type: "low",     displayName: "Ace" },
     card_j:    { id: "card_j",    assetKey: "card_j",    type: "low",     displayName: "Jack" },
     card_k:    { id: "card_k",    assetKey: "card_k",    type: "low",     displayName: "King" },
     card_q:    { id: "card_q",    assetKey: "card_q",    type: "low",     displayName: "Queen" },
@@ -39,27 +40,27 @@ export const fortuneGemsDef: GameDefinition = {
   // Per-reel definitions: pool (random picks during spin) + strip (weighted distribution)
   reels: [
     {
-      symbolPool: ["gem_blue", "gem_green", "gem_red", "card_j", "card_k", "card_q", "wild"],
+      symbolPool: ["gem_blue", "gem_green", "gem_red", "card_a", "card_j", "card_k", "card_q", "wild"],
       strip: [
-        "card_q", "card_j", "gem_green", "card_k", "card_q", "gem_blue", "card_j",
-        "card_k", "wild", "card_q", "gem_red", "card_j", "card_k", "gem_green",
-        "card_q", "card_j", "gem_red", "card_k", "card_q", "card_j",
+        "card_q", "card_j", "gem_green", "card_k", "card_a", "gem_blue", "card_j",
+        "card_k", "wild", "card_q", "gem_red", "card_a", "card_k", "gem_green",
+        "card_q", "card_j", "gem_red", "card_k", "card_a", "card_j",
       ],
     },
     {
-      symbolPool: ["gem_blue", "gem_green", "gem_red", "card_j", "card_k", "card_q", "wild"],
+      symbolPool: ["gem_blue", "gem_green", "gem_red", "card_a", "card_j", "card_k", "card_q", "wild"],
       strip: [
-        "card_k", "gem_red", "card_j", "card_q", "card_k", "gem_green", "card_j",
-        "card_q", "gem_blue", "card_k", "card_j", "wild", "card_q", "card_k",
-        "gem_red", "card_j", "card_q", "gem_green", "card_k", "card_j",
+        "card_k", "gem_red", "card_a", "card_q", "card_k", "gem_green", "card_j",
+        "card_q", "gem_blue", "card_k", "card_a", "wild", "card_q", "card_k",
+        "gem_red", "card_j", "card_a", "gem_green", "card_k", "card_j",
       ],
     },
     {
-      symbolPool: ["gem_blue", "gem_green", "gem_red", "card_j", "card_k", "card_q", "wild"],
+      symbolPool: ["gem_blue", "gem_green", "gem_red", "card_a", "card_j", "card_k", "card_q", "wild"],
       strip: [
-        "card_j", "card_q", "gem_blue", "card_k", "card_j", "gem_red", "card_q",
-        "gem_green", "card_k", "card_j", "card_q", "card_k", "wild", "card_j",
-        "gem_blue", "card_q", "card_k", "gem_red", "card_j", "card_q",
+        "card_j", "card_q", "gem_blue", "card_a", "card_j", "gem_red", "card_q",
+        "gem_green", "card_k", "card_a", "card_q", "card_k", "wild", "card_j",
+        "gem_blue", "card_a", "card_k", "gem_red", "card_j", "card_q",
       ],
     },
     {
@@ -86,12 +87,13 @@ export const fortuneGemsDef: GameDefinition = {
 
   // Paytable: payout multiplier for 3-of-a-kind
   paytable: {
-    gem_blue: 15,
-    gem_green: 12,
-    gem_red: 9,
+    gem_red: 12,
+    gem_blue: 9,
+    gem_green: 7.2,
+    card_a: 6,
     card_k: 4.8,
-    card_q: 4,
-    card_j: 3.2,
+    card_q: 3,
+    card_j: 1.2,
   },
 
   wildSymbol: "wild",

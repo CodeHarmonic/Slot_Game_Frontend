@@ -22,6 +22,7 @@ const SYMBOL_ANIM_MAP: Record<string, string> = {
   gem_blue: "symbol_match_glow_loop/symbol_match_glow_blue",
   gem_green: "symbol_match_glow_loop/symbol_match_glow_green",
   // Cards
+  card_a: "symbol_match_glow_loop/symbol_match_glow_a",
   card_j: "symbol_match_glow_loop/symbol_match_glow_j",
   card_k: "symbol_match_glow_loop/symbol_match_glow_k",
   card_q: "symbol_match_glow_loop/symbol_match_glow_q",

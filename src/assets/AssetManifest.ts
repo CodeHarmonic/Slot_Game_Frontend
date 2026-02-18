@@ -95,6 +95,7 @@ export const defaultManifest: AssetManifest = {
         { alias: "gem_blue",  src: "ART/symbols/blue_tile_with_gem.png" },
         { alias: "gem_green", src: "ART/symbols/green_tile_with_gem.png" },
         { alias: "gem_red",   src: "ART/symbols/red_tile_with_gem.png" },
+        { alias: "card_a",    src: "ART/symbols/a_tile.png" },
         { alias: "card_j",    src: "ART/symbols/j_tile.png" },
         { alias: "card_k",    src: "ART/symbols/k_tile.png" },
         { alias: "card_q",    src: "ART/symbols/q_tile.png" },
